@@ -3,7 +3,7 @@
 import tempfile
 from pathlib import Path
 
-from . import cascade, model, policy
+from . import cascade, matched, model, policy
 
 
 def decisions(calibration, test):
@@ -47,6 +47,7 @@ def main():
                 "Fresh fits assigned different test windows to review or sensor routing"
             )
         reports = policy.reports(*retuned)
+        reports.update(matched.reports(*retuned))
         train, test = retuned
         reports.update(
             cascade.budget_table(

@@ -35,6 +35,17 @@ A separate experiment starts from the dual-sensor classifier. A cutoff chosen to
 
 The 104 are windows where the model disagreed with the recorded activity label. Individual performance varied. For participant 10, the system retained 279 windows and misclassified 69, including 43 sitting/standing swaps. A pooled retained error rate of 6.70% conceals a **24.73%** error rate for this person. Other participants' retained error rates went as low as zero. [Review results](results/policy.csv) · [Participant breakdown](results/subject-policy.csv) · [Activity breakdown](results/activity-policy.csv)
 
+## Does the margin help within the same activity and person?
+
+A follow-up replay gives a comparison rule exactly as many review slots in each **participant and predicted activity** as the margin rule used. For example, if the rule sends five of one person's predicted sitting windows to review, the comparator draws five from those same windows. We compute the average over every possible draw. This accounts for differences in how difficult each participant's activities were and which groups received more attention.
+
+| Decision with a matched workload | Observed result | Matched expected result | Participants above / tied / below expectation |
+| --- | ---: | ---: | ---: |
+| Dual-sensor review, 260 windows | 104 known errors in queue | 37.35 known errors in queue | 8 / 1 / 0 |
+| Conditional second sensor, 20% training budget, 611 windows | 110 net corrections | 44.34 net corrections | 9 / 0 / 0 |
+
+For review, the advantage was **2.30 additional errors found per 100 original windows**, averaging people equally. Omitting each test participant in turn gave a range of **2.08–2.59**. At the 20% sensor budget the corresponding gain was **2.25 net corrections per 100**, with an omission range of **2.05–2.50**. The 5% and 10% budgets each fell below matched expectation for one participant. These ranges describe the nine people in the test panel. [All budgets](results/matched-summary.csv) · [Paired participant results](results/matched-subject.csv) · [Exact quotas and outcome totals](results/matched-cells.csv)
+
 ## Reproduce the study
 
 The repository includes the derived features, reference labels and predictions. With Python 3.12, install the pinned libraries and run the checks from the repository root.

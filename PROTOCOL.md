@@ -11,3 +11,9 @@
 ## Conditional use of the second sensor
 
 Before evaluating held-out predictions, specify five gyroscope-feature budgets of 0%, 5%, 10%, 20%, 40%, plus the always-fused 100% reference. Identify the lowest acceleration-only margins on training out-of-fold predictions, keeping whole tie groups within each budget. On test, invoke the fused classifier below or at this frozen cutoff. Compare the resulting corrections and regressions with a label-independent hash ordering that invokes the fused classifier on exactly the same number of test windows. Also sum accuracy gains with each test participant weighted equally. These are model invocations on prerecorded sensors. The data contain no battery measurements.
+
+## Follow-up audit of participant and activity mix
+
+After the primary experiment, freeze all predictions, thresholds, test participants, and budgets. For each participant and each activity predicted by the model making the routing decision, count the windows selected by the rule. Compare the rule with drawing exactly that many windows uniformly within each group. This retrospective comparator has the same workload for each person and predicted activity. Use the exact average over possible draws, including groups where all or no windows are selected.
+
+For review, score the number of known classifier errors sent to review. For second-sensor routing, score net corrections relative to acceleration alone, allowing a second-sensor invocation to introduce an error. Report per-person differences per 100 original windows, the equal-person mean, the numbers of positive, tied and negative differences, and its range after omitting each held-out participant in turn. The omission range describes sensitivity within this test panel. Keep all classifiers and thresholds frozen for these omissions.
