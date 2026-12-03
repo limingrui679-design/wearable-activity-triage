@@ -1,6 +1,6 @@
 model,policy,threshold,validation_windows,validation_retained,subjects,windows,retained,reviewed,coverage,errors_all,errors_retained,retained_error_rate,errors_in_review,review_error_rate,fraction_errors_in_review,sit_stand_swaps_all,sit_stand_swaps_retained
 acc_logistic,always_predict,,,,9,2947,2947,0,1.00000000,424,424,0.14387513,0,,0.00000000,191,191
-acc_logistic,validation_margin,0.363837,7352,6617,9,2947,2623,324,0.89005769,424,261,0.09950438,163,0.50308642,0.38443396,191,119
+acc_logistic,validation_margin,0.363836,7352,6617,9,2947,2623,324,0.89005769,424,261,0.09950438,163,0.50308642,0.38443396,191,119
 acc_logistic,hash_matched_coverage,,,,9,2947,2623,324,0.89005769,424,369,0.14067861,55,0.16975309,0.12971698,191,164
 acc_logistic,hash_matched_subject,,,,9,2947,2623,324,0.89005769,424,374,0.14258483,50,0.15432099,0.11792453,191,172
 fused_logistic,always_predict,,,,9,2947,2947,0,1.00000000,284,284,0.09636919,0,,0.00000000,132,132

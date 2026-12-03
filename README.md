@@ -17,7 +17,7 @@ UCI HAR supplies 50 Hz acceleration and angular-velocity signals in 2.56-second 
 | Logistic regression, acceleration | 85.61% | 84.84% | 85.16% |
 | Logistic regression, acceleration and gyroscope | **90.36%** | **89.88%** | **89.98%** |
 
-Each of 21 training participants belongs to one of three validation folds. For both logistic models, the top two predicted class probabilities define a confidence margin. Both models use the same L2 penalty. [All validation and test metrics](results/model-summary.csv) · [Training implementation](activity/model.py)
+Each of 21 training participants belongs to one of three validation folds. The confidence margin is the difference between the two highest predicted class probabilities. Both logistic models use the same L2 penalty. The reproducibility check refits the models, recalibrates the thresholds and verifies which individual test windows go to review or use the second sensor. [All validation and test metrics](results/model-summary.csv) · [Training implementation](activity/model.py)
 
 ## When does a second sensor help?
 

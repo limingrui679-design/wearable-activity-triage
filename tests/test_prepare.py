@@ -89,6 +89,7 @@ class DownloadTests(unittest.TestCase):
             patch.object(
                 prepare, "ARCHIVE_SHA256", hashlib.sha256(archive).hexdigest()
             ),
+            patch.object(prepare.shutil, "which", return_value=None),
             patch.object(
                 prepare.urllib.request,
                 "urlopen",

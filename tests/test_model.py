@@ -9,11 +9,14 @@ import numpy as np
 from activity.model import (
     CLASSES,
     MODELS,
+    PREDICTION_FIELDS,
+    check_file,
     evaluate,
     metrics,
     participant_folds,
     predict,
     read_features,
+    save_file,
 )
 
 
@@ -89,6 +92,32 @@ class ActivityModelTests(unittest.TestCase):
             self.acc,
         )
         self.assertEqual(original["validation.csv.gz"], other["validation.csv.gz"])
+
+    def test_multinomial_margins_are_stable_under_training_order(self):
+        order = np.random.default_rng(721).permutation(len(self.labels))
+        for method in ("acc_logistic", "fused_logistic"):
+            classes, margins = predict(
+                method, self.values, self.labels, self.values, self.acc
+            )
+            perm_classes, perm_margins = predict(
+                method, self.values[order], self.labels[order], self.values, self.acc
+            )
+            np.testing.assert_array_equal(classes, perm_classes)
+            self.assertEqual(
+                [f"{x:.6f}" for x in margins], [f"{x:.6f}" for x in perm_margins]
+            )
+
+    def test_prediction_audit_catches_single_last_decimal(self):
+        row = ("test", 10, 1106, 6, "acc_logistic", 6, "0.288082")
+        changed = (*row[:-1], "0.288083")
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder, "test.csv.gz")
+            save_file(file, PREDICTION_FIELDS, [row])
+            check_file(file, PREDICTION_FIELDS, [row])
+            with self.assertRaisesRegex(
+                ValueError, r"margin: stored=0.288082, recomputed=0.288083"
+            ):
+                check_file(file, PREDICTION_FIELDS, [changed])
 
     def test_weighted_by_person_and_by_class_have_distinct_denominators(self):
         truth = np.array([1, 2, 3, 4, 5, 6, 6, 6, 6, 6])

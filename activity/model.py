@@ -115,8 +115,10 @@ def predict(model, train, labels, held, acc):
             distances = ((held[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
             scores = softmax(-0.5 * distances, axis=1)
         else:
+            # The direct Hessian solve targets the same multinomial L2 objective
+            # and converges to reproducible six-decimal margins on this small panel.
             estimator = LogisticRegression(
-                C=1.0, penalty="l2", solver="lbfgs", max_iter=2000, tol=1e-9
+                C=1.0, penalty="l2", solver="newton-cholesky", max_iter=100, tol=1e-11
             )
             estimator.fit(train, labels)
             if np.any(estimator.n_iter_ >= estimator.max_iter):
@@ -206,19 +208,13 @@ def check_file(path, fields, rows):
             zip(reader, rows, strict=True), start=2
         ):
             expected = tuple(map(str, expected))
-            # A cross-platform solver can differ by a few millionths. All
-            # labels, identifiers and summary metrics must still match exactly.
-            if fields == PREDICTION_FIELDS:
-                if (
-                    stored[:-1] == list(expected[:-1])
-                    and abs(float(stored[-1]) - float(expected[-1])) <= 5.01e-6
-                ):
-                    continue
-            elif stored == list(expected):
-                continue
-            raise ValueError(
-                f"{path.name}:{index}: stored prediction or metric differs"
-            )
+            if stored != list(expected):
+                differing = [
+                    f"{name}: stored={old}, recomputed={new}"
+                    for name, old, new in zip(fields, stored, expected, strict=True)
+                    if old != new
+                ]
+                raise ValueError(f"{path.name}:{index}: " + ", ".join(differing))
 
 
 def save_file(path, fields, rows):

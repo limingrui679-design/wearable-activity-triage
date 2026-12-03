@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import shutil
+import subprocess
 import tempfile
 import urllib.request
 from collections import Counter
@@ -65,6 +66,35 @@ def digest(path):
         return h.hexdigest()
 
 
+def download(url, stage):
+    # libcurl negotiates the transfer and follows redirects; the caller checks the complete digest.
+    if client := shutil.which("curl"):
+        subprocess.run(
+            [
+                client,
+                "--fail",
+                "--silent",
+                "--show-error",
+                "--location",
+                "--connect-timeout",
+                "15",
+                "--output",
+                str(stage),
+                url,
+            ],
+            check=True,
+        )
+        return
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "public-benchmark-data/1"}
+    )
+    with (
+        urllib.request.urlopen(request, timeout=120) as source,
+        stage.open("wb") as out,
+    ):
+        shutil.copyfileobj(source, out)
+
+
 def fetch(path):
     if path.exists():
         if digest(path) == ARCHIVE_SHA256:
@@ -75,22 +105,14 @@ def fetch(path):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as fp:
         stage = Path(fp.name)
     try:
-        req = urllib.request.Request(
-            URL, headers={"User-Agent": "wearable-activity-triage/1"}
-        )
         for attempt in range(2):
             try:
-                # Socket timeout applies to stalled reads, so a slow active transfer can finish.
-                with (
-                    urllib.request.urlopen(req, timeout=120) as source,
-                    stage.open("wb") as out,
-                ):
-                    shutil.copyfileobj(source, out)
+                download(URL, stage)
                 if digest(stage) != ARCHIVE_SHA256:
                     raise ValueError("Downloaded UCI archive checksum mismatch")
                 stage.replace(path)
                 return
-            except (OSError, IncompleteRead, ValueError):
+            except (OSError, IncompleteRead, ValueError, subprocess.CalledProcessError):
                 if attempt == 1:
                     raise
     finally:
