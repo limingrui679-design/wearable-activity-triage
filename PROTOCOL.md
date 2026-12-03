@@ -1,0 +1,9 @@
+# Evaluation design
+
+**Decision.** A person wears a waist-mounted phone. A recognition system assigns a daily activity to each sensor window and routes uncertain windows for review. Compare sensor choices at a common review target. The reference activities were recorded during structured study sessions.
+
+1. Preserve UCI HAR's original participant-disjoint training and test split. Use overlapping windows in their original order under each split. Generate all training validation predictions out of fold. Assign sorted training subject identifiers cyclically to three folds and fit all preprocessing on each fitting fold.
+2. Use the total acceleration and body angular-velocity window signals. Derive features within one window. Compare the training majority, standardized acceleration centroids, acceleration-only logistic regression, and acceleration plus gyroscope logistic regression. Fix model parameters before examining held-out outcomes.
+3. For each logistic model choose its largest observed confidence-margin threshold that retains at least 90% of pooled out-of-fold training windows, keeping all ties. Then refit on all official training subjects and apply that threshold once on the official test subjects.
+4. Report test coverage, retained errors, errors among deferred windows, and coverage and error by subject and by activity. Compare always-predict and label-independent hash ordering retaining the same number of test windows. This latter comparator uses the achieved count to equalize the review workload in retrospect.
+5. Reproduce the test results and check accounting identities and group separation. Windows overlap by 50%; counts describe windows and results should also be read by participant. A deferred window has a known reference activity in this replay; no reviewer accuracy or downstream health outcome is assumed.
