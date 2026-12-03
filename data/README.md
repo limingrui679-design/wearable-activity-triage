@@ -26,7 +26,11 @@ An exactly constant input has zero centered motion, lag score and band fractions
 
 ## Source checks
 
-A separate direct read of the official files matched every published participant number, window number and activity label across all 10,299 windows. A second numerical implementation used Python statistics and the SciPy periodogram to recompute all 28 features for five windows per class per split (60 windows, 1,680 scalar comparisons). All values agreed at the published precision.
+A separate direct read of the official files matched every published participant number, window number and activity label across all 10,299 windows. A second numerical implementation used Python statistics and the SciPy periodogram to recompute all 28 features for five windows per class per split (60 windows, 1,680 scalar comparisons). All values agreed at the published precision. Run the included independent source test with a copy of the official archive.
+
+```sh
+HAR_AUDIT_ARCHIVE=/path/to/uci.zip python -m unittest discover -s tests -p test_prepare.py -v
+```
 
 ## Reproduce
 
