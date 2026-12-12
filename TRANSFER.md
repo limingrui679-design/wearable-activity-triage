@@ -1,0 +1,5 @@
+# Transferring recognition to a different phone and placement
+
+Fit on UCI HAR training participants and freeze all choices before evaluating MotionSense. Score the five shared activities (walking, stairs up, stairs down, sitting, standing). Use the same five possible labels for training, internal holdout and external evaluation. Exclude jogging and lying from this common-label experiment. The six-class sensor-budget study is a separate task.
+
+Compare acceleration-only logistic regression using all 14 original features with the same estimator using the eight rotation-invariant features (magnitude, derivatives, correlation and spectral bands). Add a majority-class reference fitted on the same training windows. Standardise from UCI training rows only. MotionSense uses an iPhone in a front pocket, sampled at 50 Hz. Add gravity to user acceleration, form non-overlapping 128-sample windows inside each trial, and keep the original recording axes. Use no external examples to select features or normalise the signals. Report correct counts, recall by activity, and accuracy averaged equally over people for each dataset. Check the external result by person and activity.
