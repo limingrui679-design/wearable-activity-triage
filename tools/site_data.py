@@ -58,11 +58,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    data = dict(
-        traces=traces(),
-        totals=table("acquisition.csv"),
-        subjects=table("acquisition-subject.csv"),
-    )
+    data = {
+        "traces": traces(),
+        "totals": table("acquisition.csv"),
+        "subjects": table("acquisition-subject.csv"),
+    }
     content = json.dumps(data, separators=(",", ":"), sort_keys=True) + "\n"
     path = ROOT / "site" / "analysis.json"
     if args.write:
