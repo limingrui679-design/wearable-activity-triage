@@ -79,3 +79,9 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 - **Which second reading earns its place?** On the same batch, keep the call budget fixed and move a reading to a different window. Reveal both runs. A repair counts only if an earlier error became correct.
 - **How many new mistakes offset the repairs?** Save one call rate, then raise it. Compare fixes and errors introduced on the same held-out windows. Also check whether the margin rule is competitive at that budget.
 - **Whose accuracy moves?** Read the participant mean alongside the count for a single activity. A new study changes the people and recording conditions. Keep the activity fixed when inspecting that shift.
+
+## Does the second sensor help everyone?
+
+Give each person a 20% gyroscope budget. Both rules spend 585 calls, yet the learned rule gets ten fewer windows right than the simple margin rule. Standing accounts for twenty lost classifications.
+
+[Open the comparison](https://wearable-triage.limingrui2.chatgpt.site/?study=against-margin) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)

@@ -1,0 +1,242 @@
+{
+  "name": "Wearable Triage",
+  "key": "wear",
+  "ink": "#493794",
+  "pale": "#eeebff",
+  "bg": "#271f51",
+  "accent": "#d4c3ff",
+  "headline": "Who needs another sensor?",
+  "context": "9 people  /  585 gyroscope calls",
+  "cap": "Correct windows versus a margin rule",
+  "nav": "Sensor budget",
+  "repo": "https://github.com/limingrui679-design/wearable-activity-triage/tree/main/product/validation",
+  "tag": "UCI HAR · 2,947 test windows",
+  "title": "Does the second sensor help everyone?",
+  "lead": "Give each person a 20% gyroscope budget. Both rules spend 585 calls, yet the learned rule gets ten fewer windows right than the simple margin rule. Standing accounts for twenty lost classifications.",
+  "source": "UCI Human Activity Recognition Using Smartphones · 21 training and 9 test participants",
+  "method": "Rank each person’s windows with two rules. Retain the same number for a second sensor in both runs. Enumerate the 24,310 possible person-count vectors in a paired bootstrap, weighting each by its multinomial probability.",
+  "scope": "The per-person limit assumes a batch of windows is available. Streaming thresholds allow the number of calls to vary. People are the units of uncertainty here. The six activity summaries instead count windows.",
+  "views": [
+    {
+      "id": "against-margin",
+      "label": "Against margin",
+      "axis": "Learned minus margin accuracy",
+      "unit": "percentage points",
+      "note": "Mean difference across nine people. Whiskers show 95% bootstrap intervals.",
+      "question": "Is the learned rule worth its complexity?",
+      "read": "At a 20% limit, two people improved, four tied and three lost accuracy. The interval spans zero. A simple margin rule remains a strong comparator.",
+      "rows": [
+        [
+          "5% per person",
+          0.375,
+          -0.1871,
+          0.9027,
+          "144 calls · 6 of 9 people improved"
+        ],
+        [
+          "10% per person",
+          0.1051,
+          -0.7347,
+          0.8745,
+          "291 calls · 5 of 9 people improved"
+        ],
+        [
+          "20% per person",
+          -0.406,
+          -1.9129,
+          0.7203,
+          "585 calls · 2 of 9 people improved"
+        ],
+        [
+          "40% per person",
+          -0.5014,
+          -1.3123,
+          0.0617,
+          "1174 calls · 1 of 9 people improved"
+        ]
+      ],
+      "goal": 0,
+      "step": 0.1,
+      "precision": 2,
+      "direction": "ge"
+    },
+    {
+      "id": "against-one-sensor",
+      "label": "Against one sensor",
+      "axis": "Learned minus acceleration-only accuracy",
+      "unit": "percentage points",
+      "note": "Mean difference across nine people. Whiskers show 95% bootstrap intervals.",
+      "question": "Does adding a sensor help?",
+      "read": "At a 20% limit every participant improves over acceleration alone. That gain answers a different question from whether a learned selector beats a margin rule.",
+      "rows": [
+        [
+          "5% per person",
+          1.8035,
+          1.1352,
+          2.539,
+          "144 calls · 9 of 9 people improved"
+        ],
+        [
+          "10% per person",
+          2.6015,
+          1.6255,
+          3.6522,
+          "291 calls · 9 of 9 people improved"
+        ],
+        [
+          "20% per person",
+          3.284,
+          1.9388,
+          4.7422,
+          "585 calls · 9 of 9 people improved"
+        ],
+        [
+          "40% per person",
+          4.1882,
+          2.1832,
+          6.4215,
+          "1174 calls · 9 of 9 people improved"
+        ]
+      ],
+      "goal": 0,
+      "step": 0.1,
+      "precision": 2,
+      "direction": "ge"
+    },
+    {
+      "id": "activities",
+      "label": "Activities",
+      "axis": "Extra correct classifications at a 20% limit",
+      "unit": "extra correct",
+      "note": "Learned rule minus margin rule. Each row counts windows.",
+      "question": "Which activity changes the decision?",
+      "read": "The overall difference hides a loss for standing and a gain for upstairs. Consider which errors matter before choosing a policy.",
+      "rows": [
+        [
+          "Walking",
+          -5,
+          null,
+          null,
+          "496 windows · -1.01 pp"
+        ],
+        [
+          "Upstairs",
+          10,
+          null,
+          null,
+          "471 windows · +2.12 pp"
+        ],
+        [
+          "Downstairs",
+          -2,
+          null,
+          null,
+          "420 windows · -0.48 pp"
+        ],
+        [
+          "Sitting",
+          7,
+          null,
+          null,
+          "491 windows · +1.43 pp"
+        ],
+        [
+          "Standing",
+          -20,
+          null,
+          null,
+          "532 windows · -3.76 pp"
+        ],
+        [
+          "Lying",
+          0,
+          null,
+          null,
+          "537 windows · +0.00 pp"
+        ]
+      ],
+      "goal": 0,
+      "step": 1,
+      "precision": 0,
+      "direction": "ge"
+    },
+    {
+      "id": "participants",
+      "label": "Participants",
+      "axis": "Individual accuracy differences at 20%",
+      "unit": "percentage points",
+      "note": "Anonymous test participants. Each comparison has the same call limit.",
+      "question": "How large is the individual downside?",
+      "read": "Set the smallest tolerable change. Small average gains can hide concentrated losses. Each row corresponds to one test participant.",
+      "rows": [
+        [
+          "Person 1",
+          -5.555555555555555,
+          null,
+          null,
+          "57 calls · 288 windows"
+        ],
+        [
+          "Person 2",
+          -0.6802721088435374,
+          null,
+          null,
+          "58 calls · 294 windows"
+        ],
+        [
+          "Person 3",
+          0.0,
+          null,
+          null,
+          "60 calls · 302 windows"
+        ],
+        [
+          "Person 4",
+          0.6309148264984227,
+          null,
+          null,
+          "63 calls · 317 windows"
+        ],
+        [
+          "Person 5",
+          2.5,
+          null,
+          null,
+          "64 calls · 320 windows"
+        ],
+        [
+          "Person 6",
+          0.0,
+          null,
+          null,
+          "65 calls · 327 windows"
+        ],
+        [
+          "Person 7",
+          0.0,
+          null,
+          null,
+          "70 calls · 354 windows"
+        ],
+        [
+          "Person 8",
+          -0.5494505494505495,
+          null,
+          null,
+          "72 calls · 364 windows"
+        ],
+        [
+          "Person 9",
+          0.0,
+          null,
+          null,
+          "76 calls · 381 windows"
+        ]
+      ],
+      "goal": 0,
+      "step": 0.1,
+      "precision": 2,
+      "direction": "ge"
+    }
+  ]
+}

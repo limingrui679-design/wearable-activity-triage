@@ -1,0 +1,796 @@
+{
+  "revision": "1b6779dbdb14452a98195df10d42af8c5d827d7d",
+  "training_people": 21,
+  "test_people": 9,
+  "bootstrap_multisets": 24310,
+  "labels": [
+    "walking",
+    "upstairs",
+    "downstairs",
+    "sitting",
+    "standing",
+    "lying"
+  ],
+  "settings": [
+    {
+      "budget": 0,
+      "mode": "training_cutoff",
+      "n": 2947,
+      "calls": 0,
+      "baseline": 2523,
+      "learned": 2523,
+      "margin": 2523,
+      "fixed": 0,
+      "introduced": 0,
+      "swaps": 0,
+      "vs_margin": {
+        "macro_pp": 0.0,
+        "bootstrap95_pp": [
+          0.0,
+          0.0
+        ],
+        "leave_one_out_pp": [
+          0.0,
+          0.0
+        ],
+        "worst_pp": 0.0,
+        "better": 0,
+        "tied": 9,
+        "worse": 0
+      },
+      "vs_acceleration": {
+        "macro_pp": 0.0,
+        "bootstrap95_pp": [
+          0.0,
+          0.0
+        ],
+        "leave_one_out_pp": [
+          0.0,
+          0.0
+        ],
+        "worst_pp": 0.0,
+        "better": 0,
+        "tied": 9,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 1,
+        "n": 496,
+        "extra": 0,
+        "delta_pp": 0
+      },
+      "call_range_pct": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "budget": 5,
+      "mode": "training_cutoff",
+      "n": 2947,
+      "calls": 174,
+      "baseline": 2523,
+      "learned": 2586,
+      "margin": 2574,
+      "fixed": 68,
+      "introduced": 5,
+      "swaps": 90,
+      "vs_margin": {
+        "macro_pp": 0.3568,
+        "bootstrap95_pp": [
+          -0.368,
+          1.0682
+        ],
+        "leave_one_out_pp": [
+          0.1189,
+          0.6184
+        ],
+        "worst_pp": -1.7361,
+        "better": 5,
+        "tied": 2,
+        "worse": 2
+      },
+      "vs_acceleration": {
+        "macro_pp": 2.1452,
+        "bootstrap95_pp": [
+          1.2334,
+          3.0074
+        ],
+        "leave_one_out_pp": [
+          1.9445,
+          2.4133
+        ],
+        "worst_pp": 0.0,
+        "better": 8,
+        "tied": 1,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 5,
+        "n": 532,
+        "extra": -12,
+        "delta_pp": -2.2556
+      },
+      "call_range_pct": [
+        0.0,
+        10.726
+      ]
+    },
+    {
+      "budget": 5,
+      "mode": "person_cap",
+      "n": 2947,
+      "calls": 144,
+      "baseline": 2523,
+      "learned": 2575,
+      "margin": 2564,
+      "fixed": 55,
+      "introduced": 3,
+      "swaps": 78,
+      "vs_margin": {
+        "macro_pp": 0.375,
+        "bootstrap95_pp": [
+          -0.1871,
+          0.9027
+        ],
+        "leave_one_out_pp": [
+          0.2453,
+          0.5521
+        ],
+        "worst_pp": -1.0417,
+        "better": 6,
+        "tied": 1,
+        "worse": 2
+      },
+      "vs_acceleration": {
+        "macro_pp": 1.8035,
+        "bootstrap95_pp": [
+          1.1352,
+          2.539
+        ],
+        "leave_one_out_pp": [
+          1.5703,
+          1.9962
+        ],
+        "worst_pp": 0.2625,
+        "better": 9,
+        "tied": 0,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 5,
+        "n": 532,
+        "extra": -8,
+        "delta_pp": -1.5038
+      },
+      "call_range_pct": [
+        4.732,
+        5.0
+      ]
+    },
+    {
+      "budget": 10,
+      "mode": "training_cutoff",
+      "n": 2947,
+      "calls": 301,
+      "baseline": 2523,
+      "learned": 2601,
+      "margin": 2589,
+      "fixed": 91,
+      "introduced": 13,
+      "swaps": 118,
+      "vs_margin": {
+        "macro_pp": 0.3697,
+        "bootstrap95_pp": [
+          -0.7105,
+          1.2935
+        ],
+        "leave_one_out_pp": [
+          0.1034,
+          0.8065
+        ],
+        "worst_pp": -3.125,
+        "better": 5,
+        "tied": 2,
+        "worse": 2
+      },
+      "vs_acceleration": {
+        "macro_pp": 2.6992,
+        "bootstrap95_pp": [
+          1.6413,
+          3.7871
+        ],
+        "leave_one_out_pp": [
+          2.3725,
+          3.0037
+        ],
+        "worst_pp": 0.2625,
+        "better": 9,
+        "tied": 0,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 5,
+        "n": 532,
+        "extra": -19,
+        "delta_pp": -3.5714
+      },
+      "call_range_pct": [
+        6.299,
+        17.35
+      ]
+    },
+    {
+      "budget": 10,
+      "mode": "person_cap",
+      "n": 2947,
+      "calls": 291,
+      "baseline": 2523,
+      "learned": 2598,
+      "margin": 2594,
+      "fixed": 87,
+      "introduced": 12,
+      "swaps": 107,
+      "vs_margin": {
+        "macro_pp": 0.1051,
+        "bootstrap95_pp": [
+          -0.7347,
+          0.8745
+        ],
+        "leave_one_out_pp": [
+          -0.129,
+          0.422
+        ],
+        "worst_pp": -2.4306,
+        "better": 5,
+        "tied": 1,
+        "worse": 3
+      },
+      "vs_acceleration": {
+        "macro_pp": 2.6015,
+        "bootstrap95_pp": [
+          1.6255,
+          3.6522
+        ],
+        "leave_one_out_pp": [
+          2.2465,
+          2.8939
+        ],
+        "worst_pp": 0.2625,
+        "better": 9,
+        "tied": 0,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 5,
+        "n": 532,
+        "extra": -16,
+        "delta_pp": -3.0075
+      },
+      "call_range_pct": [
+        9.722,
+        10.0
+      ]
+    },
+    {
+      "budget": 20,
+      "mode": "training_cutoff",
+      "n": 2947,
+      "calls": 646,
+      "baseline": 2523,
+      "learned": 2636,
+      "margin": 2637,
+      "fixed": 137,
+      "introduced": 24,
+      "swaps": 111,
+      "vs_margin": {
+        "macro_pp": -0.0197,
+        "bootstrap95_pp": [
+          -0.2494,
+          0.2514
+        ],
+        "leave_one_out_pp": [
+          -0.1393,
+          0.0485
+        ],
+        "worst_pp": -0.565,
+        "better": 1,
+        "tied": 6,
+        "worse": 2
+      },
+      "vs_acceleration": {
+        "macro_pp": 4.0396,
+        "bootstrap95_pp": [
+          2.0748,
+          6.3144
+        ],
+        "leave_one_out_pp": [
+          3.1556,
+          4.5117
+        ],
+        "worst_pp": 0.2625,
+        "better": 9,
+        "tied": 0,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 3,
+        "n": 420,
+        "extra": -4,
+        "delta_pp": -0.9524
+      },
+      "call_range_pct": [
+        8.399,
+        44.444
+      ],
+      "activities": [
+        {
+          "activity": 1,
+          "n": 496,
+          "extra": 0,
+          "delta_pp": 0
+        },
+        {
+          "activity": 2,
+          "n": 471,
+          "extra": 4,
+          "delta_pp": 0.8493
+        },
+        {
+          "activity": 3,
+          "n": 420,
+          "extra": -4,
+          "delta_pp": -0.9524
+        },
+        {
+          "activity": 4,
+          "n": 491,
+          "extra": 0,
+          "delta_pp": 0
+        },
+        {
+          "activity": 5,
+          "n": 532,
+          "extra": -1,
+          "delta_pp": -0.188
+        },
+        {
+          "activity": 6,
+          "n": 537,
+          "extra": 0,
+          "delta_pp": 0
+        }
+      ],
+      "people": [
+        {
+          "n": 288,
+          "calls": 128,
+          "baseline": 186,
+          "learned": 218,
+          "margin": 218,
+          "fixed": 36,
+          "introduced": 4,
+          "swaps": 11
+        },
+        {
+          "n": 294,
+          "calls": 45,
+          "baseline": 183,
+          "learned": 202,
+          "margin": 202,
+          "fixed": 19,
+          "introduced": 0,
+          "swaps": 8
+        },
+        {
+          "n": 302,
+          "calls": 55,
+          "baseline": 265,
+          "learned": 269,
+          "margin": 269,
+          "fixed": 7,
+          "introduced": 3,
+          "swaps": 12
+        },
+        {
+          "n": 317,
+          "calls": 84,
+          "baseline": 296,
+          "learned": 302,
+          "margin": 302,
+          "fixed": 13,
+          "introduced": 7,
+          "swaps": 5
+        },
+        {
+          "n": 320,
+          "calls": 94,
+          "baseline": 287,
+          "learned": 307,
+          "margin": 304,
+          "fixed": 21,
+          "introduced": 1,
+          "swaps": 22
+        },
+        {
+          "n": 327,
+          "calls": 48,
+          "baseline": 298,
+          "learned": 314,
+          "margin": 314,
+          "fixed": 16,
+          "introduced": 0,
+          "swaps": 4
+        },
+        {
+          "n": 354,
+          "calls": 84,
+          "baseline": 322,
+          "learned": 327,
+          "margin": 329,
+          "fixed": 11,
+          "introduced": 6,
+          "swaps": 15
+        },
+        {
+          "n": 364,
+          "calls": 76,
+          "baseline": 306,
+          "learned": 316,
+          "margin": 318,
+          "fixed": 13,
+          "introduced": 3,
+          "swaps": 31
+        },
+        {
+          "n": 381,
+          "calls": 32,
+          "baseline": 380,
+          "learned": 381,
+          "margin": 381,
+          "fixed": 1,
+          "introduced": 0,
+          "swaps": 3
+        }
+      ]
+    },
+    {
+      "budget": 20,
+      "mode": "person_cap",
+      "n": 2947,
+      "calls": 585,
+      "baseline": 2523,
+      "learned": 2617,
+      "margin": 2627,
+      "fixed": 112,
+      "introduced": 18,
+      "swaps": 194,
+      "vs_margin": {
+        "macro_pp": -0.406,
+        "bootstrap95_pp": [
+          -1.9129,
+          0.7203
+        ],
+        "leave_one_out_pp": [
+          -0.7693,
+          0.2376
+        ],
+        "worst_pp": -5.5556,
+        "better": 2,
+        "tied": 4,
+        "worse": 3
+      },
+      "vs_acceleration": {
+        "macro_pp": 3.284,
+        "bootstrap95_pp": [
+          1.9388,
+          4.7422
+        ],
+        "leave_one_out_pp": [
+          2.8441,
+          3.6617
+        ],
+        "worst_pp": 0.2625,
+        "better": 9,
+        "tied": 0,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 5,
+        "n": 532,
+        "extra": -20,
+        "delta_pp": -3.7594
+      },
+      "call_range_pct": [
+        19.728,
+        20.0
+      ],
+      "activities": [
+        {
+          "activity": 1,
+          "n": 496,
+          "extra": -5,
+          "delta_pp": -1.0081
+        },
+        {
+          "activity": 2,
+          "n": 471,
+          "extra": 10,
+          "delta_pp": 2.1231
+        },
+        {
+          "activity": 3,
+          "n": 420,
+          "extra": -2,
+          "delta_pp": -0.4762
+        },
+        {
+          "activity": 4,
+          "n": 491,
+          "extra": 7,
+          "delta_pp": 1.4257
+        },
+        {
+          "activity": 5,
+          "n": 532,
+          "extra": -20,
+          "delta_pp": -3.7594
+        },
+        {
+          "activity": 6,
+          "n": 537,
+          "extra": 0,
+          "delta_pp": 0
+        }
+      ],
+      "people": [
+        {
+          "n": 288,
+          "calls": 57,
+          "baseline": 186,
+          "learned": 194,
+          "margin": 210,
+          "fixed": 11,
+          "introduced": 3,
+          "swaps": 35
+        },
+        {
+          "n": 294,
+          "calls": 58,
+          "baseline": 183,
+          "learned": 203,
+          "margin": 205,
+          "fixed": 20,
+          "introduced": 0,
+          "swaps": 13
+        },
+        {
+          "n": 302,
+          "calls": 60,
+          "baseline": 265,
+          "learned": 269,
+          "margin": 269,
+          "fixed": 7,
+          "introduced": 3,
+          "swaps": 13
+        },
+        {
+          "n": 317,
+          "calls": 63,
+          "baseline": 296,
+          "learned": 303,
+          "margin": 301,
+          "fixed": 12,
+          "introduced": 5,
+          "swaps": 15
+        },
+        {
+          "n": 320,
+          "calls": 64,
+          "baseline": 287,
+          "learned": 308,
+          "margin": 300,
+          "fixed": 21,
+          "introduced": 0,
+          "swaps": 33
+        },
+        {
+          "n": 327,
+          "calls": 65,
+          "baseline": 298,
+          "learned": 314,
+          "margin": 314,
+          "fixed": 16,
+          "introduced": 0,
+          "swaps": 8
+        },
+        {
+          "n": 354,
+          "calls": 70,
+          "baseline": 322,
+          "learned": 329,
+          "margin": 329,
+          "fixed": 11,
+          "introduced": 4,
+          "swaps": 23
+        },
+        {
+          "n": 364,
+          "calls": 72,
+          "baseline": 306,
+          "learned": 316,
+          "margin": 318,
+          "fixed": 13,
+          "introduced": 3,
+          "swaps": 34
+        },
+        {
+          "n": 381,
+          "calls": 76,
+          "baseline": 380,
+          "learned": 381,
+          "margin": 381,
+          "fixed": 1,
+          "introduced": 0,
+          "swaps": 20
+        }
+      ]
+    },
+    {
+      "budget": 40,
+      "mode": "training_cutoff",
+      "n": 2947,
+      "calls": 1296,
+      "baseline": 2523,
+      "learned": 2648,
+      "margin": 2662,
+      "fixed": 149,
+      "introduced": 24,
+      "swaps": 314,
+      "vs_margin": {
+        "macro_pp": -0.5014,
+        "bootstrap95_pp": [
+          -1.3123,
+          0.0617
+        ],
+        "leave_one_out_pp": [
+          -0.6422,
+          -0.1389
+        ],
+        "worst_pp": -3.4014,
+        "better": 1,
+        "tied": 4,
+        "worse": 4
+      },
+      "vs_acceleration": {
+        "macro_pp": 4.4968,
+        "bootstrap95_pp": [
+          2.1885,
+          7.2502
+        ],
+        "leave_one_out_pp": [
+          3.4096,
+          5.0261
+        ],
+        "worst_pp": 0.2625,
+        "better": 9,
+        "tied": 0,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 1,
+        "n": 496,
+        "extra": -10,
+        "delta_pp": -2.0161
+      },
+      "call_range_pct": [
+        30.887,
+        62.153
+      ]
+    },
+    {
+      "budget": 40,
+      "mode": "person_cap",
+      "n": 2947,
+      "calls": 1174,
+      "baseline": 2523,
+      "learned": 2640,
+      "margin": 2654,
+      "fixed": 141,
+      "introduced": 24,
+      "swaps": 351,
+      "vs_margin": {
+        "macro_pp": -0.5014,
+        "bootstrap95_pp": [
+          -1.3123,
+          0.0617
+        ],
+        "leave_one_out_pp": [
+          -0.6422,
+          -0.1389
+        ],
+        "worst_pp": -3.4014,
+        "better": 1,
+        "tied": 4,
+        "worse": 4
+      },
+      "vs_acceleration": {
+        "macro_pp": 4.1882,
+        "bootstrap95_pp": [
+          2.1832,
+          6.4215
+        ],
+        "leave_one_out_pp": [
+          3.4096,
+          4.6789
+        ],
+        "worst_pp": 0.2625,
+        "better": 9,
+        "tied": 0,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 1,
+        "n": 496,
+        "extra": -12,
+        "delta_pp": -2.4194
+      },
+      "call_range_pct": [
+        39.735,
+        40.0
+      ]
+    },
+    {
+      "budget": 100,
+      "mode": "training_cutoff",
+      "n": 2947,
+      "calls": 2947,
+      "baseline": 2523,
+      "learned": 2663,
+      "margin": 2663,
+      "fixed": 168,
+      "introduced": 28,
+      "swaps": 0,
+      "vs_margin": {
+        "macro_pp": 0.0,
+        "bootstrap95_pp": [
+          0.0,
+          0.0
+        ],
+        "leave_one_out_pp": [
+          0.0,
+          0.0
+        ],
+        "worst_pp": 0.0,
+        "better": 0,
+        "tied": 9,
+        "worse": 0
+      },
+      "vs_acceleration": {
+        "macro_pp": 5.0426,
+        "bootstrap95_pp": [
+          2.3195,
+          8.2506
+        ],
+        "leave_one_out_pp": [
+          3.9802,
+          5.6401
+        ],
+        "worst_pp": 0.2625,
+        "better": 9,
+        "tied": 0,
+        "worse": 0
+      },
+      "worst_activity": {
+        "activity": 1,
+        "n": 496,
+        "extra": 0,
+        "delta_pp": 0
+      },
+      "call_range_pct": [
+        100.0,
+        100.0
+      ]
+    }
+  ]
+}
