@@ -1,19 +1,131 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wearable Activity Triage · Sensor acquisition study</title>
-<meta name="description" content="Explore when a second motion sensor corrects activity predictions across nine held-out people.">
-<link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">Skip to study</a>
-<header><div class="frame nav"><a class="brand" href="#main"><span class="mark" aria-hidden="true">∿</span> Wearable Activity Triage</a><nav><a href="#replay">Budget replay</a><a href="https://github.com/limingrui679-design/wearable-activity-triage">GitHub ↗</a></nav></div></header>
-<main id="main" class="frame">
-<section class="hero"><div class="intro"><p class="kicker">HUMAN ACTIVITY RECOGNITION</p><h1>When is a second sensor worth it?</h1><p>Predict the movement from acceleration. Then decide which windows would benefit from a gyroscope reading.</p><a class="action" href="#replay">Explore the replay <span aria-hidden="true">↓</span></a></div>
-<figure class="trace"><div class="fighead"><h2>Motion trace</h2><label>Activity <select id="activity"><option value="1">Walking</option><option value="2">Upstairs</option><option value="3">Downstairs</option><option value="4">Sitting</option><option value="5">Standing</option><option value="6">Lying down</option></select></label></div><p class="traceunit">Acceleration magnitude · RMS (g)</p><canvas id="signal" aria-label="Acceleration magnitude over 24 consecutive source windows"></canvas><figcaption id="tracecaption" aria-live="polite"></figcaption></figure></section>
-<div class="facts"><div><strong>2,947</strong><span>test windows</span></div><div><strong>9</strong><span>held-out people</span></div><div><strong>6</strong><span>daily activities</span></div></div>
-<section id="replay" class="section"><div class="sectionhead"><div><p class="kicker">SENSOR ACQUISITION</p><h2>Spend the same sensor budget.</h2></div><label class="control">Training budget <select id="budget"><option>0</option><option>5</option><option>10</option><option selected>20</option><option>40</option><option>100</option></select> %</label></div>
-<p class="guide">The learned rule estimates when a second sensor will correct a mistake. The margin rule prioritises uncertain readings, with the same number of calls per person.</p>
-<div class="replaygrid"><article><h3>Corrections and new errors</h3><p id="usage" aria-live="polite"></p><div id="bars"></div><div class="legend"><span>Corrected</span><span>New error</span></div></article>
-<article><h3>Difference by participant</h3><p>Extra correct windows with learned routing</p><div id="participants"></div><p id="net" class="net" aria-live="polite"></p></article></div>
-</section>
-<footer><a href="https://github.com/limingrui679-design/wearable-activity-triage/blob/main/ACQUISITION.md">Study design ↗</a><a href="https://github.com/limingrui679-design/wearable-activity-triage/tree/main/results">Download results ↗</a><a href="https://doi.org/10.24432/C54S4K">UCI HAR data ↗</a></footer>
-<noscript>Read the <a href="https://github.com/limingrui679-design/wearable-activity-triage/blob/main/ACQUISITION.md">static results and study design</a>.</noscript>
-</main><script src="study.js" defer></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wearable Activity Triage · Sensor acquisition study</title>
+    <meta
+      name="description"
+      content="Explore when a second motion sensor corrects activity predictions across nine held-out people."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to study</a>
+    <header>
+      <div class="frame nav">
+        <a class="brand" href="#main"
+          ><span class="mark" aria-hidden="true">∿</span> Wearable Activity
+          Triage</a
+        >
+        <nav>
+          <a href="#replay">Budget replay</a
+          ><a
+            href="https://github.com/limingrui679-design/wearable-activity-triage"
+            >GitHub ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="frame">
+      <section class="hero">
+        <div class="intro">
+          <p class="kicker">HUMAN ACTIVITY RECOGNITION</p>
+          <h1>When is a second sensor worth it?</h1>
+          <p>
+            Predict the movement from acceleration. Then decide which windows
+            would benefit from a gyroscope reading.
+          </p>
+          <a class="action" href="#replay"
+            >Explore the replay <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <figure class="trace">
+          <div class="fighead">
+            <h2>Motion trace</h2>
+            <label
+              >Activity
+              <select id="activity">
+                <option value="1">Walking</option>
+                <option value="2">Upstairs</option>
+                <option value="3">Downstairs</option>
+                <option value="4">Sitting</option>
+                <option value="5">Standing</option>
+                <option value="6">Lying down</option>
+              </select></label
+            >
+          </div>
+          <p class="traceunit">Acceleration magnitude · RMS (g)</p>
+          <canvas
+            id="signal"
+            aria-label="Acceleration magnitude over 24 consecutive source windows"
+          ></canvas>
+          <figcaption id="tracecaption" aria-live="polite"></figcaption>
+        </figure>
+      </section>
+      <div class="facts">
+        <div><strong>2,947</strong><span>test windows</span></div>
+        <div><strong>9</strong><span>held-out people</span></div>
+        <div><strong>6</strong><span>daily activities</span></div>
+      </div>
+      <section id="replay" class="section">
+        <div class="sectionhead">
+          <div>
+            <p class="kicker">SENSOR ACQUISITION</p>
+            <h2>Spend the same sensor budget.</h2>
+          </div>
+          <label class="control"
+            >Training budget
+            <select id="budget">
+              <option>0</option>
+              <option>5</option>
+              <option>10</option>
+              <option selected>20</option>
+              <option>40</option>
+              <option>100</option>
+            </select>
+            %</label
+          >
+        </div>
+        <p class="guide">
+          The learned rule estimates when a second sensor will correct a
+          mistake. The margin rule prioritises uncertain readings, with the same
+          number of calls per person.
+        </p>
+        <div class="replaygrid">
+          <article>
+            <h3>Corrections and new errors</h3>
+            <p id="usage" aria-live="polite"></p>
+            <div id="bars"></div>
+            <div class="legend">
+              <span>Corrected</span><span>New error</span>
+            </div>
+          </article>
+          <article>
+            <h3>Difference by participant</h3>
+            <p>Extra correct windows with learned routing</p>
+            <div id="participants"></div>
+            <p id="net" class="net" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+      <footer>
+        <a
+          href="https://github.com/limingrui679-design/wearable-activity-triage/blob/main/ACQUISITION.md"
+          >Study design ↗</a
+        ><a
+          href="https://github.com/limingrui679-design/wearable-activity-triage/tree/main/results"
+          >Download results ↗</a
+        ><a href="https://doi.org/10.24432/C54S4K">UCI HAR data ↗</a>
+      </footer>
+      <noscript
+        >Read the
+        <a
+          href="https://github.com/limingrui679-design/wearable-activity-triage/blob/main/ACQUISITION.md"
+          >static results and study design</a
+        >.</noscript
+      >
+    </main>
+    <script src="study.js" defer></script>
+  </body>
+</html>
