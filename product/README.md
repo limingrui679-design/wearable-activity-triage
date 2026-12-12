@@ -71,3 +71,11 @@ The full release is already in [public/](public/). To regenerate research data, 
 Install the versions in the research `requirements.txt`. Run `python3 -B build.py` to fetch the UCI archive, verify checksums, refit the sensor models and regenerate the example windows.
 
 Review any regenerated data and reference changes before running `npm run record`. Rerun both local checks before publishing the contents of `public/`. The checksum file identifies the release under test. Updating it does not publish a site.
+
+## How to compare runs
+
+Save a baseline in the relevant view, change one input and open **Compare**. Each saved column shows current minus saved for eligible measurements. Percentages use percentage points. A change in the comparison scope suppresses the arithmetic while retaining both observations. The exported JSON includes the reading guide, the relevant input changes and the signed differences.
+
+- **Which second reading earns its place?** On the same batch, keep the call budget fixed and move a reading to a different window. Reveal both runs. A repair counts only if an earlier error became correct.
+- **How many new mistakes offset the repairs?** Save one call rate, then raise it. Compare fixes and errors introduced on the same held-out windows. Also check whether the margin rule is competitive at that budget.
+- **Whose accuracy moves?** Read the participant mean alongside the count for a single activity. A new study changes the people and recording conditions. Keep the activity fixed when inspecting that shift.

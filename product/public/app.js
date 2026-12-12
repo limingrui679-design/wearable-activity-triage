@@ -38,10 +38,10 @@ function wave(a) {
     })
     .join("");
   return svg(
-    608,
+    629,
     229,
     paths +
-      '<text x="25" y="219">0 s</text><text x="487" y="219">2.56 s</text><path class="sweep" d="M25 6V191" stroke="#9890b9"/>',
+      '<text x="25" y="219">0 s</text><text x="467" y="219">2.56 s</text><path class="sweep" d="M25 6V191" stroke="#9890b9"/>',
     "Three independently scaled sensor channels. Extrema at right.",
   );
 }
@@ -97,7 +97,7 @@ function triage(s) {
       batches.map((x) => [x.id, x.name]),
     )}</div>
  <div class="choices"><div class="apart"><h2>${s.reveal ? r.manual.correct + " / 12 correct" : r.remaining + " of " + r.budget + " calls left"}</h2>${seg("New run · calls available", "budget", s.budget, [0, 1, 3, 6, 12])}</div>
- <div class="samples">${r.rows.map((x, i) => b(i + 1 + `<span>${s.reveal ? (x.correct ? "✓" : "×") : x.selected ? "A+G" : "A"}</span>`, "focus", i, (x.selected ? "used " : "") + (x.correct === false ? "wrong " : "") + (i === s.focus ? "chosen" : ""), 'aria-label="Sample ' + (i + 1) + ", " + x.prediction + '"')).join("")}</div>
+ <div class="samples">${r.rows.map((x, i) => b(i + 1 + `<span>${s.reveal ? (x.correct ? "✓" : "×") : x.selected ? "A+G" : "A"}</span>`, "focus", i, (x.selected ? "used " : "") + (x.correct === false ? "wrong " : "") + (i === s.focus ? "chosen" : ""), 'aria-pressed="' + (i === s.focus) + '" title="Sample ' + (i + 1) + ", " + e(x.prediction) + '"')).join("")}</div>
  <small>A · accelerometer &nbsp; A+G · both sensors. ${e(r.batch.description || batches[s.batch].description)}</small></div>
  <div class="studio"><section class="panel reading"><div class="apart"><span class="eyebrow">Window ${s.focus + 1} · #${w.id}</span><small>128 samples · 50 Hz</small></div><div class="pose">${pose(p)}<div><small>${has ? "Both sensors" : "Accelerometer"}</small><h2>${p}</h2><b>${pct(conf[0])} probability</b></div></div>
  ${labels.map((x, i) => bar(x, probs[i], 1, pct(probs[i]), x === p ? "#5a45c4" : "#a8a1db")).join("")}
