@@ -3,7 +3,7 @@
 import tempfile
 from pathlib import Path
 
-from . import cascade, matched, model, policy
+from . import acquisition, cascade, matched, model, policy
 
 
 def decisions(calibration, test):
@@ -48,6 +48,7 @@ def main():
             )
         reports = policy.reports(*retuned)
         reports.update(matched.reports(*retuned))
+        reports.update(acquisition.reports(*retuned))
         train, test = retuned
         reports.update(
             cascade.budget_table(

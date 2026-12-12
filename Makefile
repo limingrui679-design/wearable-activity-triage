@@ -7,3 +7,4 @@ verify:
 	$(PYTHON) -m activity.reproduce
 	$(PYTHON) -m activity.policy
 	$(PYTHON) -m activity.cascade
+	$(PYTHON) tools/site_data.py
