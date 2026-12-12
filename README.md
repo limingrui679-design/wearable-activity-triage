@@ -1,5 +1,18 @@
 # Wearable Activity Triage
 
+**[Live Demo · Sensor trial](https://wearable-triage.limingrui2.chatgpt.site/#triage)**  ·  [Source](product/public/)  ·  [Architecture & walkthrough](product/README.md)  ·  [Test runs](https://github.com/limingrui679-design/wearable-activity-triage/actions/workflows/product.yml)
+
+Spend a limited gyroscope budget on recorded movements, then check where a second reading helps or hurts.
+
+<details>
+<summary>Preview on desktop and mobile</summary>
+
+[![Wearable Activity Triage · Sensor trial on desktop](product/screens/desktop.png)](https://wearable-triage.limingrui2.chatgpt.site/#triage)
+
+[Mobile view](product/screens/mobile.png) · [Reproduce these results](product/README.md#verification)
+
+</details>
+
 **When is a second motion sensor worth using?** Replay six activities from waist-mounted smartphones and compare which readings two acquisition rules send to a gyroscope. Twenty-one participants supply training predictions. Nine different people supply the 2,947 test windows.
 
 [**Explore the motion traces and sensor budgets →**](https://limingrui679-design.github.io/wearable-activity-triage/) · [Study design](ACQUISITION.md) · [Data and licence](data/README.md)

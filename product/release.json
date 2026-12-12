@@ -1,0 +1,26 @@
+{
+  "key": "wear",
+  "live": "https://wearable-triage.limingrui2.chatgpt.site",
+  "repos": [
+    {
+      "name": "limingrui679-design/wearable-activity-triage",
+      "revision": "09a1c49ae1ae09954050397b18e14302f5834b48"
+    }
+  ],
+  "tabs": {
+    "triage": 0,
+    "study": 0,
+    "transfer": 0
+  },
+  "assets": {
+    "app.js": "06a6ee94b926bca49d3ca93f8bed6387e923daa693772dcf5f4c81311e4f483c",
+    "config.js": "4dc20cf93db941935d6d1a87f55ab1a6ee3fe7ffbc31cb6c5553bed718aa1862",
+    "core.css": "828c333e2d488e6dc002e2f7f62d603e36646b8ff7a7b774b892c723f8307bda",
+    "index.html": "c224ecffc5736a29e0974eb333f17e26fa2aeec040517e43812b4a654a03adb5",
+    "studio.js": "215c905eac80c985f674fdce78776cb5224d0b8bacee5c7ba13a276ede365f2c",
+    "style.css": "877a878e5337d526d6f19d230a98ee14d24ff78034e701b54560dd4c6618e8b0",
+    "wear-credits.txt": "7cac4ff45c7f678d9c7429bd98836fe43522ffab9745a4750da83910fad05ed3",
+    "wear-data.js": "8f27652e079dac6c60c0b8f705fb57ee4f54470f1d99228b691af7a9b41844fe",
+    "wear.js": "a7c01dc88f2811778f4d7278d3c7837a57c60e56acb9116c5fc0104731d20577"
+  }
+}
