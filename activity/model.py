@@ -92,13 +92,20 @@ def participant_folds(subjects):
         yield ~validation, validation
 
 
-def predict(model, train, labels, held, acc):
+def predict(model, train, labels, held, acc, classes=CLASSES):
     """Return a predicted activity and top-two score margin per held-out window."""
-    if not np.array_equal(np.unique(labels), CLASSES):
-        raise ValueError("Each training fold must contain all six activity classes")
+    if not np.array_equal(np.unique(labels), classes):
+        expected = (
+            "all six activity classes"
+            if np.array_equal(classes, CLASSES)
+            else "every requested activity class"
+        )
+        raise ValueError(f"Each training fold must contain {expected}")
     if model == "majority":
-        priors = np.bincount(labels, minlength=7)[1:] / len(labels)
-        scores = np.broadcast_to(priors, (len(held), len(CLASSES)))
+        priors = np.bincount(labels, minlength=int(max(classes)) + 1)[classes] / len(
+            labels
+        )
+        scores = np.broadcast_to(priors, (len(held), len(classes)))
     else:
         if model not in MODELS:
             raise ValueError(f"Unknown classifier {model!r}")
@@ -108,7 +115,7 @@ def predict(model, train, labels, held, acc):
         train, held = scaler.transform(train), scaler.transform(held)
         if model == "acc_centroid":
             centers = np.stack(
-                [train[labels == label].mean(axis=0) for label in CLASSES]
+                [train[labels == label].mean(axis=0) for label in classes]
             )
             # Fixed unit variance gives distance-based scores with the same
             # ordering as nearest centroid. These scores have no calibration fit.
@@ -126,7 +133,7 @@ def predict(model, train, labels, held, acc):
             scores = estimator.predict_proba(held)
     best = np.argmax(scores, axis=1)
     ordered = np.sort(scores, axis=1)
-    return CLASSES[best], ordered[:, -1] - ordered[:, -2]
+    return classes[best], ordered[:, -1] - ordered[:, -2]
 
 
 def metrics(subjects, truth, predictions):

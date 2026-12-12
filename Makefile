@@ -2,6 +2,7 @@ PYTHON ?= python3
 
 .PHONY: verify
 verify:
+	$(PYTHON) -m activity.transfer
 	$(PYTHON) -m unittest discover -s tests
 	$(PYTHON) -m activity.prepare
 	$(PYTHON) -m activity.reproduce

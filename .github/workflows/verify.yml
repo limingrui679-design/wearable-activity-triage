@@ -18,3 +18,6 @@ jobs:
         run: |
           python -m activity.prepare --fetch --raw "$RUNNER_TEMP/har-uci.zip"
           HAR_AUDIT_ARCHIVE="$RUNNER_TEMP/har-uci.zip" python -m unittest discover -s tests -p test_prepare.py -v
+      - name: Rebuild the MotionSense pocket-phone cohort
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m activity.transfer --archive "$RUNNER_TEMP/motionsense.zip" --fetch

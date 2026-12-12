@@ -42,3 +42,9 @@ python -m activity.prepare --fetch
 ```
 
 Use `--raw /path/to/uci.zip` for an existing copy of the outer archive. Add `--write --data-dir /path/to/rebuild` to produce a separate feature release. The CSV serializes each feature to seven significant digits. [Archive hashes, participant IDs, per-class counts and derived CSV digest](source.json)
+
+## MotionSense transfer cohort
+
+Malekzadeh, Clegg, Cavallaro and Haddadi, *Mobile Sensor Data Anonymization*, IoTDI 2019, [DOI](https://doi.org/10.1145/3302505.3310068). The [publisher repository](https://github.com/mmalekzadeh/motion-sense/tree/261cb0d60611a049ab38127738e42cc510ed50f4) supplies the iPhone recordings. The [MIT licence](MotionSense-LICENSE.txt) accompanies the derived features. The archive SHA-256 is `bc632abddbb1e92db31daa7b740710bc8f756f90febe385e6f1dc32ff8d92285`. The feature table retains a study subject code, trial, label and window index. Jogging has no corresponding UCI class; UCI lying has no corresponding MotionSense trial.
+
+To check the published features against the raw archive, run `python -m activity.transfer --archive /tmp/motionsense-device.zip --fetch`. The standard verification command refits both UCI models and scores both panels using the archived features.

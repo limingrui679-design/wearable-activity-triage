@@ -15,6 +15,12 @@ At the 20% training budget both rules used the gyroscope 646 times on the test p
 | [Workload-matched comparisons](STUDY.md#does-the-margin-help-within-the-same-activity-and-person) | Does ranking by uncertainty find more errors within the same person and predicted activity? |
 | [Learned sensor acquisition](ACQUISITION.md) | Can a training estimate of repairs and newly introduced errors improve routing at the same workload? |
 
+## External phone validation
+
+On the original nine UCI test participants, average accuracy per person was 81.11% using all features and 82.17% using the rotation-invariant subset. On 9,829 non-overlapping MotionSense windows from 24 people, those figures fell to 36.88% and 52.23%. The frozen majority rule reached 24.12% externally. The two models both missed all 2,367 external standing windows; the invariant features recovered 2,240 of 2,655 walking windows, while identifying fewer downstairs windows (202 rather than 958). Different placements, devices, protocols and populations change together, so this comparison estimates transfer across studies.
+
+[Compare both studies by person and activity](https://limingrui679-design.github.io/wearable-activity-triage/#new-evidence) · [Protocol and calculations](TRANSFER.md)
+
 ## Reproduce
 
 With Python 3.12, run the following from the repository root.

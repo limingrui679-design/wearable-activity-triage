@@ -9,7 +9,7 @@
       content="Explore when a second motion sensor corrects activity predictions across nine held-out people."
     />
     <link rel="stylesheet" href="style.css" />
-  </head>
+  <link rel="stylesheet" href="evidence.css"><script src="evidence.js" defer></script></head>
   <body>
     <a class="skip" href="#main">Skip to study</a>
     <header>
@@ -18,7 +18,7 @@
           ><span class="mark" aria-hidden="true">∿</span> Wearable Activity
           Triage</a
         >
-        <nav>
+        <nav><a href="#new-evidence">Phone transfer</a>
           <a href="#replay">Budget replay</a
           ><a
             href="https://github.com/limingrui679-design/wearable-activity-triage"
@@ -63,7 +63,18 @@
           <figcaption id="tracecaption" aria-live="polite"></figcaption>
         </figure>
       </section>
-      <div class="facts">
+
+<section class="evidence-panel" id="new-evidence" aria-labelledby="evidence-title">
+<h2 id="evidence-title">Do the same features travel from waist to pocket?</h2>
+<p>The classifiers learn five shared activities on UCI training participants. Switch the evaluation cohort to compare the original waist-mounted phone with a separate front-pocket iPhone study. Every model uses the same windows within the selected cohort.</p>
+<div class="ev-controls"><label>Evaluation cohort<select id="wset"></select></label><label>True activity<select id="wactivity"></select></label></div>
+<p class="ev-lead" id="ev-result" aria-live="polite">Loading the recorded comparison…</p>
+<div id="ev-plot"></div>
+<div class="ev-table" id="ev-comparison"></div>
+<details><summary>Inspect classifier accuracy for each participant</summary><p id="ev-note"></p><div class="ev-table" id="ev-record"></div></details>
+<div class="ev-links"><a href="https://github.com/mmalekzadeh/motion-sense">MotionSense source</a><a href="https://github.com/limingrui679-design/wearable-activity-triage/blob/main/TRANSFER.md">Transfer protocol</a><a href="transfer.json">Paired evaluation counts</a><a href="#replay">Explore sensor routing</a></div>
+</section>
+<div class="facts">
         <div><strong>2,947</strong><span>test windows</span></div>
         <div><strong>9</strong><span>held-out people</span></div>
         <div><strong>6</strong><span>daily activities</span></div>
