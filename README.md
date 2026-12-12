@@ -10,6 +10,7 @@ At the 20% training budget both rules used the gyroscope 646 times on the test p
 
 | Explore | Question |
 | --- | --- |
+| [Transfer to pocket phones](TRANSFER.md) | Which activities still work when the study population and phone position change? |
 | [Recognition models](STUDY.md#recognising-the-six-activities) | What changes when gyroscope features are available for every window? |
 | [Uncertainty and review](STUDY.md#which-predictions-merit-review) | Which people and activities account for the errors sent for review? |
 | [Workload-matched comparisons](STUDY.md#does-the-margin-help-within-the-same-activity-and-person) | Does ranking by uncertainty find more errors within the same person and predicted activity? |

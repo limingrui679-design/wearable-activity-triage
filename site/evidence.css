@@ -122,3 +122,21 @@
   color: var(--ev-ink);
   text-decoration: underline;
 }
+
+.study-choices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+
+.study-choices .second-study {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 40px;
+  color: #134d44;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
