@@ -1,0 +1,909 @@
+{
+  "title": "Which windows merit a second sensor on a new phone?",
+  "answer": "Across 24 MotionSense participants, a simple trigger scored 53.95% versus 53.83% for learned stopping with one fusion per five windows. Neither policy identified a single standing window.",
+  "metric": "Average participant accuracy on MotionSense (%)",
+  "unit": "%",
+  "digits": 2,
+  "rows": [
+    [
+      "Acceleration",
+      53.075381,
+      "No windows fused · UCI holdout 82.13%"
+    ],
+    [
+      "Random expectation",
+      53.671157,
+      "20% of windows fused · UCI holdout 83.15%"
+    ],
+    [
+      "Margin trigger",
+      53.950077,
+      "20% of windows fused · UCI holdout 83.92%"
+    ],
+    [
+      "Learned stopping",
+      53.831095,
+      "20% of windows fused · UCI holdout 83.83%"
+    ],
+    [
+      "Block hindsight",
+      54.068694,
+      "20% of windows fused · UCI holdout 83.67%"
+    ],
+    [
+      "Always fuse",
+      56.054262,
+      "All windows fused · UCI holdout 87.23%"
+    ]
+  ],
+  "method": "We trained two classifiers and a stopping rule on 21 UCI participants. Frozen models scored 9,205 paired windows from raw MotionSense phone recordings. Every budgeted rule selected one window per block. Random selection is an exact expectation and hindsight uses all five margins.",
+  "boundary": "This replay prices fusion calls on recorded signals. Battery life was unmeasured. The paired 95% interval for learned stopping versus the trigger includes zero.",
+  "source": "UCI HAR and MotionSense · paired acceleration and rotation rate",
+  "sourceUrl": "https://github.com/mmalekzadeh/motion-sense/tree/261cb0d60611a049ab38127738e42cc510ed50f4",
+  "details": {
+    "uci_training_windows": 5945,
+    "input_sha256": {
+      "data/features.csv.gz": "5b51117c511ace281dc17dc92b6bfb89779d930ec6a42f58f1893bf7a6a6d8c6",
+      "data/motionsense-acceleration.csv.gz": "070a80bd41a25b083db00631c31bebcc8d62e50c04c24189c6f2b2893af2e681",
+      "activity/model.py": "3cc56f59cbb71a24b9283bda3fc03d5cfafee60b6fb24932b8499b7009941b9f",
+      "activity/prepare.py": "136ad753d0d31e650eb509f4b32cad7640b2302ef93ec1d9f5b410bacb980bf7"
+    },
+    "motionsense_raw_sha256": "bc632abddbb1e92db31daa7b740710bc8f756f90febe385e6f1dc32ff8d92285",
+    "rotation_rows_sha256": "3dc30f4a9a6c3c21bff4dd2f260bbc300e6357473a12c0d1dd0fc1e0353e556a",
+    "margin_cuts": [
+      0.4118796,
+      0.702123,
+      0.8673176,
+      0.9600834
+    ],
+    "stop_cells_by_position": [
+      [
+        0,
+        5,
+        10,
+        20
+      ],
+      [
+        0,
+        1,
+        8,
+        10,
+        13,
+        20
+      ],
+      [
+        0,
+        1,
+        5,
+        20
+      ],
+      [
+        0,
+        1,
+        3,
+        4,
+        5,
+        10,
+        11,
+        16,
+        20
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    ],
+    "uci": {
+      "n_people": 9,
+      "windows": 2390,
+      "slots": 478,
+      "mean_person_accuracy_pct": {
+        "Acceleration": 82.13017,
+        "Random expectation": 83.150241,
+        "Margin trigger": 83.922455,
+        "Learned stopping": 83.829069,
+        "Block hindsight": 83.668734,
+        "Always fuse": 87.230529
+      },
+      "correct_by_method": {
+        "Acceleration": 1980.0,
+        "Random expectation": 2003.0,
+        "Margin trigger": 2021.0,
+        "Learned stopping": 2019.0,
+        "Block hindsight": 2015.0,
+        "Always fuse": 2095.0
+      },
+      "learned_vs": {
+        "Acceleration": {
+          "difference_pp": 1.6989,
+          "participant_bootstrap_95_pp": [
+            0.63497,
+            2.76998
+          ],
+          "wins_ties_losses": [
+            7,
+            1,
+            1
+          ],
+          "leave_one_out_range_pp": [
+            1.32616,
+            2.05549
+          ]
+        },
+        "Random expectation": {
+          "difference_pp": 0.67883,
+          "participant_bootstrap_95_pp": [
+            -0.0423,
+            1.23879
+          ],
+          "wins_ties_losses": [
+            8,
+            0,
+            1
+          ],
+          "leave_one_out_range_pp": [
+            0.51807,
+            0.98483
+          ]
+        },
+        "Margin trigger": {
+          "difference_pp": -0.09339,
+          "participant_bootstrap_95_pp": [
+            -0.60579,
+            0.25072
+          ],
+          "wins_ties_losses": [
+            4,
+            3,
+            2
+          ],
+          "leave_one_out_range_pp": [
+            -0.15506,
+            0.13533
+          ]
+        },
+        "Block hindsight": {
+          "difference_pp": 0.16033,
+          "participant_bootstrap_95_pp": [
+            -0.31139,
+            0.63077
+          ],
+          "wins_ties_losses": [
+            4,
+            2,
+            3
+          ],
+          "leave_one_out_range_pp": [
+            0.00494,
+            0.32461
+          ]
+        },
+        "Always fuse": {
+          "difference_pp": -3.40146,
+          "participant_bootstrap_95_pp": [
+            -5.89868,
+            -1.34913
+          ],
+          "wins_ties_losses": [
+            1,
+            0,
+            8
+          ],
+          "leave_one_out_range_pp": [
+            -4.03156,
+            -2.33728
+          ]
+        }
+      },
+      "margin_vs": {
+        "Acceleration": {
+          "difference_pp": 1.79229,
+          "participant_bootstrap_95_pp": [
+            0.96028,
+            2.747
+          ],
+          "wins_ties_losses": [
+            8,
+            1,
+            0
+          ],
+          "leave_one_out_range_pp": [
+            1.43121,
+            2.01632
+          ]
+        },
+        "Random expectation": {
+          "difference_pp": 0.77221,
+          "participant_bootstrap_95_pp": [
+            0.3811,
+            1.17319
+          ],
+          "wins_ties_losses": [
+            9,
+            0,
+            0
+          ],
+          "leave_one_out_range_pp": [
+            0.66699,
+            0.84987
+          ]
+        }
+      },
+      "recall_by_activity_pct": {
+        "1": [
+          98.5887,
+          98.629,
+          98.5887,
+          98.5887,
+          98.7903,
+          98.7903
+        ],
+        "2": [
+          74.8908,
+          77.8166,
+          79.0393,
+          79.476,
+          79.0393,
+          89.5197
+        ],
+        "3": [
+          77.4818,
+          78.4988,
+          79.4189,
+          79.661,
+          79.661,
+          82.5666
+        ],
+        "4": [
+          77.1894,
+          77.6375,
+          79.2261,
+          79.6334,
+          78.0041,
+          79.4297
+        ],
+        "5": [
+          84.3985,
+          84.9624,
+          85.1504,
+          83.8346,
+          84.7744,
+          87.218
+        ]
+      },
+      "with_incomplete_tails": {
+        "windows": 2410,
+        "mean_person_accuracy_pct": {
+          "Acceleration": 82.171447,
+          "Random expectation": 83.182688,
+          "Margin trigger": 83.950097,
+          "Learned stopping": 83.857809,
+          "Block hindsight": 83.697688,
+          "Always fuse": 87.227651
+        }
+      },
+      "label_oracle_mean_person_accuracy_pct": 86.269026,
+      "windows_by_activity": [
+        496,
+        458,
+        413,
+        491,
+        532
+      ],
+      "learned_stop_counts": [
+        74,
+        74,
+        27,
+        113,
+        190
+      ],
+      "per_person_pct": [
+        [
+          83.2,
+          84.0,
+          84.4,
+          84.8,
+          85.2,
+          87.2
+        ],
+        [
+          85.0,
+          85.6154,
+          85.7692,
+          83.8462,
+          85.0,
+          88.0769
+        ],
+        [
+          59.1489,
+          62.4681,
+          63.8298,
+          63.8298,
+          62.9787,
+          75.7447
+        ],
+        [
+          68.5106,
+          70.2128,
+          71.4894,
+          71.4894,
+          71.0638,
+          77.0213
+        ],
+        [
+          90.7692,
+          91.2308,
+          92.6923,
+          92.3077,
+          92.3077,
+          93.0769
+        ],
+        [
+          89.434,
+          90.0377,
+          90.1887,
+          90.566,
+          90.566,
+          92.4528
+        ],
+        [
+          82.7119,
+          83.5254,
+          83.7288,
+          84.0678,
+          84.4068,
+          86.7797
+        ],
+        [
+          81.0526,
+          82.2456,
+          83.8596,
+          84.2105,
+          82.807,
+          87.0175
+        ],
+        [
+          99.3443,
+          99.0164,
+          99.3443,
+          99.3443,
+          98.6885,
+          97.7049
+        ]
+      ],
+      "corrections_and_reversals": {
+        "Margin trigger": [
+          51,
+          10
+        ],
+        "Learned stopping": [
+          50,
+          11
+        ],
+        "Block hindsight": [
+          56,
+          21
+        ],
+        "Always fuse": [
+          163,
+          48
+        ]
+      }
+    },
+    "motion": {
+      "n_people": 24,
+      "windows": 9205,
+      "slots": 1841,
+      "mean_person_accuracy_pct": {
+        "Acceleration": 53.075381,
+        "Random expectation": 53.671157,
+        "Margin trigger": 53.950077,
+        "Learned stopping": 53.831095,
+        "Block hindsight": 54.068694,
+        "Always fuse": 56.054262
+      },
+      "correct_by_method": {
+        "Acceleration": 4885.0,
+        "Random expectation": 4940.4,
+        "Margin trigger": 4967.0,
+        "Learned stopping": 4956.0,
+        "Block hindsight": 4977.0,
+        "Always fuse": 5162.0
+      },
+      "learned_vs": {
+        "Acceleration": {
+          "difference_pp": 0.75571,
+          "participant_bootstrap_95_pp": [
+            0.34633,
+            1.22316
+          ],
+          "wins_ties_losses": [
+            14,
+            9,
+            1
+          ],
+          "leave_one_out_range_pp": [
+            0.61466,
+            0.82118
+          ]
+        },
+        "Random expectation": {
+          "difference_pp": 0.15994,
+          "participant_bootstrap_95_pp": [
+            -0.04512,
+            0.38697
+          ],
+          "wins_ties_losses": [
+            12,
+            4,
+            8
+          ],
+          "leave_one_out_range_pp": [
+            0.08646,
+            0.21689
+          ]
+        },
+        "Margin trigger": {
+          "difference_pp": -0.11898,
+          "participant_bootstrap_95_pp": [
+            -0.26312,
+            0.02729
+          ],
+          "wins_ties_losses": [
+            3,
+            13,
+            8
+          ],
+          "leave_one_out_range_pp": [
+            -0.15676,
+            -0.08689
+          ]
+        },
+        "Block hindsight": {
+          "difference_pp": -0.2376,
+          "participant_bootstrap_95_pp": [
+            -0.4132,
+            -0.07863
+          ],
+          "wins_ties_losses": [
+            5,
+            4,
+            15
+          ],
+          "leave_one_out_range_pp": [
+            -0.2694,
+            -0.18669
+          ]
+        },
+        "Always fuse": {
+          "difference_pp": -2.22317,
+          "participant_bootstrap_95_pp": [
+            -3.50155,
+            -1.15351
+          ],
+          "wins_ties_losses": [
+            1,
+            5,
+            18
+          ],
+          "leave_one_out_range_pp": [
+            -2.35285,
+            -1.81768
+          ]
+        }
+      },
+      "margin_vs": {
+        "Acceleration": {
+          "difference_pp": 0.8747,
+          "participant_bootstrap_95_pp": [
+            0.46228,
+            1.32236
+          ],
+          "wins_ties_losses": [
+            13,
+            10,
+            1
+          ],
+          "leave_one_out_range_pp": [
+            0.77142,
+            0.93447
+          ]
+        },
+        "Random expectation": {
+          "difference_pp": 0.27892,
+          "participant_bootstrap_95_pp": [
+            0.07955,
+            0.47827
+          ],
+          "wins_ties_losses": [
+            13,
+            4,
+            7
+          ],
+          "leave_one_out_range_pp": [
+            0.23905,
+            0.33018
+          ]
+        }
+      },
+      "recall_by_activity_pct": {
+        "1": [
+          84.2857,
+          85.5079,
+          86.5079,
+          86.0714,
+          86.6667,
+          90.3968
+        ],
+        "2": [
+          6.9856,
+          9.2249,
+          9.5694,
+          9.9522,
+          9.9522,
+          18.1818
+        ],
+        "3": [
+          19.7605,
+          19.8802,
+          19.6407,
+          19.1617,
+          19.7605,
+          20.3593
+        ],
+        "4": [
+          99.7233,
+          99.7233,
+          99.7233,
+          99.7233,
+          99.7233,
+          99.7233
+        ],
+        "5": [
+          0.0,
+          0.0088,
+          0.0,
+          0.0,
+          0.044,
+          0.044
+        ]
+      },
+      "with_incomplete_tails": {
+        "windows": 9829,
+        "mean_person_accuracy_pct": {
+          "Acceleration": 52.228321,
+          "Random expectation": 52.789265,
+          "Margin trigger": 53.052116,
+          "Learned stopping": 52.940125,
+          "Block hindsight": 53.162976,
+          "Always fuse": 55.218979
+        }
+      },
+      "label_oracle_mean_person_accuracy_pct": 55.427861,
+      "windows_by_activity": [
+        2520,
+        1045,
+        835,
+        2530,
+        2275
+      ],
+      "learned_stop_counts": [
+        102,
+        111,
+        51,
+        554,
+        1023
+      ],
+      "per_person_pct": [
+        [
+          57.0,
+          57.15,
+          57.0,
+          57.5,
+          58.0,
+          57.75
+        ],
+        [
+          60.4938,
+          60.4938,
+          60.4938,
+          60.4938,
+          60.0,
+          60.4938
+        ],
+        [
+          35.8537,
+          37.4634,
+          37.8049,
+          37.8049,
+          37.8049,
+          43.9024
+        ],
+        [
+          58.2857,
+          58.4571,
+          58.2857,
+          58.2857,
+          58.8571,
+          59.1429
+        ],
+        [
+          35.493,
+          38.3662,
+          38.3099,
+          38.3099,
+          39.7183,
+          49.8592
+        ],
+        [
+          55.4667,
+          55.8933,
+          56.5333,
+          56.5333,
+          56.2667,
+          57.6
+        ],
+        [
+          50.0,
+          52.15,
+          53.25,
+          54.0,
+          54.0,
+          60.75
+        ],
+        [
+          50.2564,
+          52.1026,
+          52.8205,
+          52.3077,
+          53.0769,
+          59.4872
+        ],
+        [
+          56.4865,
+          57.1892,
+          58.3784,
+          58.3784,
+          58.6486,
+          60.0
+        ],
+        [
+          59.7468,
+          59.5949,
+          59.7468,
+          59.7468,
+          59.4937,
+          58.9873
+        ],
+        [
+          52.9114,
+          52.9114,
+          52.9114,
+          52.9114,
+          52.9114,
+          52.9114
+        ],
+        [
+          54.4118,
+          54.5294,
+          54.4118,
+          54.4118,
+          55.0,
+          55.0
+        ],
+        [
+          52.1212,
+          52.2424,
+          52.7273,
+          52.1212,
+          52.4242,
+          52.7273
+        ],
+        [
+          61.6438,
+          61.863,
+          61.6438,
+          61.6438,
+          61.9178,
+          62.7397
+        ],
+        [
+          49.1139,
+          49.519,
+          50.1266,
+          49.6203,
+          49.8734,
+          51.1392
+        ],
+        [
+          53.4884,
+          53.8605,
+          54.4186,
+          53.7209,
+          54.6512,
+          55.3488
+        ],
+        [
+          56.9444,
+          56.9444,
+          56.9444,
+          56.9444,
+          56.6667,
+          56.9444
+        ],
+        [
+          62.75,
+          63.15,
+          62.25,
+          62.0,
+          62.25,
+          64.75
+        ],
+        [
+          51.9588,
+          53.0309,
+          54.2268,
+          53.6082,
+          53.4021,
+          57.3196
+        ],
+        [
+          48.4507,
+          48.8451,
+          49.2958,
+          49.0141,
+          49.2958,
+          50.4225
+        ],
+        [
+          52.809,
+          52.8539,
+          52.809,
+          53.0337,
+          53.2584,
+          53.0337
+        ],
+        [
+          52.5,
+          52.5,
+          52.5,
+          52.5,
+          52.5,
+          52.5
+        ],
+        [
+          52.0,
+          53.2,
+          54.0,
+          53.1429,
+          53.4286,
+          58.0
+        ],
+        [
+          53.6232,
+          53.7971,
+          53.913,
+          53.913,
+          54.2029,
+          54.4928
+        ]
+      ],
+      "corrections_and_reversals": {
+        "Margin trigger": [
+          109,
+          27
+        ],
+        "Learned stopping": [
+          92,
+          21
+        ],
+        "Block hindsight": [
+          126,
+          34
+        ],
+        "Always fuse": [
+          345,
+          68
+        ]
+      }
+    },
+    "uci_stride_two": {
+      "n_people": 9,
+      "windows": 1190,
+      "slots": 238,
+      "mean_person_accuracy_pct": {
+        "Acceleration": 81.946924,
+        "Random expectation": 82.902988,
+        "Margin trigger": 83.742448,
+        "Learned stopping": 83.185034,
+        "Block hindsight": 83.454536,
+        "Always fuse": 86.727242
+      }
+    },
+    "motion_offset_checks": [
+      {
+        "n_people": 24,
+        "windows": 8895,
+        "slots": 1779,
+        "mean_person_accuracy_pct": {
+          "Acceleration": 53.669688,
+          "Random expectation": 54.251866,
+          "Margin trigger": 54.55334,
+          "Learned stopping": 54.475339,
+          "Block hindsight": 54.70063,
+          "Always fuse": 56.580579
+        }
+      },
+      {
+        "n_people": 24,
+        "windows": 8605,
+        "slots": 1721,
+        "mean_person_accuracy_pct": {
+          "Acceleration": 54.140014,
+          "Random expectation": 54.700641,
+          "Margin trigger": 54.842195,
+          "Learned stopping": 54.837595,
+          "Block hindsight": 55.126717,
+          "Always fuse": 56.943151
+        }
+      },
+      {
+        "n_people": 24,
+        "windows": 8250,
+        "slots": 1650,
+        "mean_person_accuracy_pct": {
+          "Acceleration": 54.509475,
+          "Random expectation": 55.076811,
+          "Margin trigger": 55.324431,
+          "Learned stopping": 55.278764,
+          "Block hindsight": 55.551139,
+          "Always fuse": 57.346155
+        }
+      },
+      {
+        "n_people": 24,
+        "windows": 7965,
+        "slots": 1593,
+        "mean_person_accuracy_pct": {
+          "Acceleration": 54.810696,
+          "Random expectation": 55.382901,
+          "Margin trigger": 55.694023,
+          "Learned stopping": 55.538171,
+          "Block hindsight": 55.906613,
+          "Always fuse": 57.671722
+        }
+      }
+    ],
+    "method_order": [
+      "Acceleration",
+      "Random expectation",
+      "Margin trigger",
+      "Learned stopping",
+      "Block hindsight",
+      "Always fuse"
+    ]
+  }
+}

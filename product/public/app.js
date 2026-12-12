@@ -234,7 +234,26 @@ function external(s) {
     report: { transfer, focus: act },
   };
 }
+// Validate the complete public scenario before restoring a link.
+function canRestore(s, int, object) {
+  const group = batches.find((t) => t.id === s.batch);
+  return (
+    Boolean(group) &&
+    [0, 1, 3, 6, 12].includes(s.budget) &&
+    int(s.focus, 0, group.n - 1) &&
+    Array.isArray(s.selected) &&
+    new Set(s.selected).size === s.selected.length &&
+    s.selected.length <= s.budget &&
+    s.selected.every((x) => int(x, 0, group.n - 1)) &&
+    typeof s.reveal === "boolean" &&
+    int(s.rate, 0, 100) &&
+    ["learned", "margin"].includes(s.rule) &&
+    Object.hasOwn(transfer, s.cohort) &&
+    int(s.activity, 0, transfer[s.cohort].activities.length - 1)
+  );
+}
 start({
+  canRestore,
   brand: "Wearable Triage",
   icon: svg(
     34,

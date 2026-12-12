@@ -85,3 +85,13 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 Give each person a 20% gyroscope budget. Both rules spend 585 calls, yet the learned rule gets ten fewer windows right than the simple margin rule. Standing accounts for twenty lost classifications.
 
 [Open the comparison](https://wearable-triage.limingrui2.chatgpt.site/?study=against-margin) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)
+
+## Which windows merit a second sensor on a new phone?
+
+Across 24 MotionSense participants, a simple trigger scored 53.95% versus 53.83% for learned stopping with one fusion per five windows. Neither policy identified a single standing window.
+
+We trained two classifiers and a stopping rule on 21 UCI participants. Frozen models scored 9,205 paired windows from raw MotionSense phone recordings. Every budgeted rule selected one window per block. Random selection is an exact expectation and hindsight uses all five margins.
+
+This replay prices fusion calls on recorded signals. Battery life was unmeasured. The paired 95% interval for learned stopping versus the trigger includes zero.
+
+[Compare the results](https://wearable-triage.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
