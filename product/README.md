@@ -95,3 +95,15 @@ We trained two classifiers and a stopping rule on 21 UCI participants. Frozen mo
 This replay prices fusion calls on recorded signals. Battery life was unmeasured. The paired 95% interval for learned stopping versus the trigger includes zero.
 
 [Compare the results](https://wearable-triage.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
+
+## What happens to unused sensor credits at trial boundaries?
+
+On 9,829 windows at 1,957 calls, margin routing reached 53.04% with group rollover and 53.10% with fractional credit. Only rollover recognized any standing windows (1 of 2,367).
+
+Replay all 624 residual windows alongside the original 9,205. At each trial end, expire the unfinished group, carry it into the next trial, or keep fractional credit and spend each earned call within the current trial. Both rules were trained on UCI participants.
+
+Window order is observed within each trial. Numeric trial order between sessions is a replay assumption. Calls use buffered signals and do not measure energy savings.
+
+[Explore all 6 comparisons](https://wearable-triage.limingrui2.chatgpt.site/?test=0.0) · [Run the experiment](validation/extension/README.md) · [Inspect the results](validation/extension/results.json)
+
+Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.
