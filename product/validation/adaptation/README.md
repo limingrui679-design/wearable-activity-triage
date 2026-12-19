@@ -23,6 +23,8 @@ The [UCI HAR source](https://doi.org/10.24432/C54S4K) provides 5,945 windows fro
 
 ## How sensitive is the result to choosing a panel?
 
+[Holding the label count fixed](budget/README.md) separates the number of donors from the amount of data. Its 1,707 local fits reserve 16 people for testing throughout and compare two ways to select windows.
+
 **Exact group reassignment.** Keep the six groups fixed. Enumerate all 265 ways each group can supply calibration once and receive it once without scoring its own fit. The local fit beat both alternatives on mean person accuracy in all 265 assignments for each feature set. The local model ranged from 66.32% to 71.51% with eight features and from 72.72% to 82.20% with fourteen. These ranges describe sensitivity within one partition. Every assignment uses the same 24 people.
 
 **Fixed-panel check.** Train with the first four participants' 1,636 windows, then evaluate the remaining 20 people on 8,193 windows. Draw 20,000 paired bootstrap samples of 20 whole test participants using NumPy seed 731. With 14 features, the local model led the pooled model by 6.43 percentage points (95% percentile interval +0.98 to +13.38). With eight features, the gain was 12.21 points (+6.02 to +18.19). These intervals condition on the first panel and the fitted models. They apply only to this fixed-panel comparison. The cross-fit reuses participants across roles, so its main scores carry no independent-fold interval.

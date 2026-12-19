@@ -41,6 +41,12 @@ The frozen models missed every standing window. After refitting the 14-feature m
 
 [Compare all six models and 265 panel assignments](product/validation/adaptation/README.md) · [Download aggregate results](product/validation/adaptation/results.json) · [Check the independent fit](product/validation/adaptation/audit.py)
 
+### Should the next 80 labels come from new people?
+
+At 160 labelled windows, moving from four to eight donors raised accuracy from **74.91% to 78.98%** when sampling across recordings. Taking windows in trial order reversed the comparison, from **70.29% to 68.04%**. All 1,707 fits scored the same 16 other people. The way a team selects training windows can change which recruitment plan looks better.
+
+[Compare the label budgets and activity trade-offs](product/validation/adaptation/budget/README.md) · [Download panel scores](product/validation/adaptation/budget/panels.csv)
+
 ## Reproduce
 
 With Python 3.12, run the following from the repository root.
