@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Four local participants · Wearable Triage</title>
+  <meta name="description" content="Test how training on four local participants changes recognition across walking, stairs, sitting and standing on the target phone.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./training.css">
+  <script type="module" src="./training.js"></script>
+</head>
+<body>
+  <a class="skip" href="#choose">Skip to comparisons</a>
+  <header><a href="./">Wearable Triage</a><a href="./#transfer">Original transfer study</a></header>
+  <main>
+    <section class="lead">
+      <div><p class="eyebrow">MotionSense &nbsp; / &nbsp; phone in pocket</p>
+      <h1>Can four people teach a model to recognise standing?</h1></div>
+      <p>Training with four local participants recovered <strong>2,331 of 2,367</strong> standing windows in the 14-feature model. It also lost <strong>551</strong> correct downstairs predictions compared with training on the original waist recordings alone.</p>
+    </section>
+    <p id="notice" role="status">Loading the study…</p>
+    <noscript>Use the results file or methods link below for all six comparisons.</noscript>
+    <section id="choose" hidden aria-label="Training comparison">
+      <form>
+        <fieldset><legend>Acceleration features</legend>
+          <label><input type="radio" name="features" value="all" checked>14 with axes</label>
+          <label><input type="radio" name="features" value="invariant">8 invariant</label>
+        </fieldset>
+        <fieldset><legend>Compare local training with</legend>
+          <label><input type="radio" name="basis" value="source" checked>Original only</label>
+          <label><input type="radio" name="basis" value="pool">Original + local</label>
+        </fieldset>
+      </form>
+      <div class="layout">
+        <div class="summary" aria-live="polite">
+          <h2>Accuracy by person</h2><p>Each test participant counts equally.</p>
+          <p id="accuracy"></p><p id="overall"></p><p id="reference"></p>
+          <div class="rule"></div><p id="contrast"></p>
+        </div>
+        <figure>
+          <figcaption>Which activities benefit?</figcaption>
+          <p>Correctly recognised windows as a share of each activity</p>
+          <div class="legend"><span id="baseline"></span><span>Local only</span></div>
+          <div id="chart"></div>
+        </figure>
+      </div>
+      <p class="context" id="context"></p>
+      <details><summary>Check the window counts</summary>
+        <table><caption>Correct classifications across the same test windows</caption>
+          <thead><tr><th scope="col">Activity</th><th scope="col" id="column"></th><th scope="col">Local</th><th scope="col">Total</th></tr></thead>
+          <tbody id="counts"></tbody>
+        </table>
+      </details>
+    </section>
+    <section id="robustness" hidden>
+      <h2>How much does the choice of people matter?</h2>
+      <div class="checks">
+        <div><h3>Rotate the training group</h3><p id="turns"></p><p>All 265 assignments use the same six groups of four. A group never supplies labels for its own test. The assignments share people.</p></div>
+        <div><h3>Keep one training group fixed</h3><p id="fixed"></p><p>A separate test holds out the other 20 people. The 95% interval resamples these people as pairs 20,000 times with training fixed.</p></div>
+      </div>
+    </section>
+    <section class="method">
+      <h2>How the comparison works</h2>
+      <p>The original model learned from 21 UCI HAR participants. The local model uses labelled windows from four MotionSense participants at a time. The pooled model combines both sets, giving each training window equal weight.</p>
+      <p>We divided 24 MotionSense participants into six groups. In the main comparison, each group supplied labels for the previous group in a fixed rotation. Each of the 9,829 windows appears once in a held-out test. The classifier uses acceleration alone. Device, placement and protocol change together between studies.</p>
+    </section>
+  </main>
+  <footer>
+    <a href="./training.json" download="motion-training.json">Download results</a>
+    <a href="https://github.com/limingrui679-design/wearable-activity-triage/tree/main/product/validation/adaptation">Methods and independent calculation</a>
+    <a href="./wear-credits.txt">Dataset credits</a>
+  </footer>
+</body>
+</html>

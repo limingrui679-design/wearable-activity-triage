@@ -1,3 +1,28 @@
+.local-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 1.5rem auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  width: min(calc(100% - 2 * var(--g)), var(--max));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.local-bridge div { flex: 1 1 28rem; }
+.local-bridge h2 { margin: .5rem 0; }
+.local-bridge p { color: var(--muted); }
+.local-bridge a {
+  padding: .8rem 1rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: .8rem;
+  font-weight: 650;
+}
+.local-bridge a:hover { background: #392583; }
 :root {
   --ink: #231e41;
   --muted: #5e5974;

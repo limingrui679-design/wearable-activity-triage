@@ -3,6 +3,9 @@ PYTHON ?= python3
 .PHONY: verify
 verify:
 	$(PYTHON) -m activity.transfer
+	$(PYTHON) -B product/validation/adaptation/test_adaptation.py
+	$(PYTHON) -B product/validation/adaptation/experiment.py --check
+	$(PYTHON) -B product/validation/adaptation/audit.py
 	$(PYTHON) -m unittest discover -s tests
 	$(PYTHON) -m activity.prepare
 	$(PYTHON) -m activity.reproduce

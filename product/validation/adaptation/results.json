@@ -1,0 +1,381 @@
+{
+  "participants": 24,
+  "windows": 9829,
+  "calibration_people": 4,
+  "folds": 6,
+  "source_people": 21,
+  "source_windows": 5945,
+  "features": [
+    "invariant",
+    "all"
+  ],
+  "methods": [
+    "source",
+    "pool",
+    "local"
+  ],
+  "activities": [
+    "walking",
+    "upstairs",
+    "downstairs",
+    "sitting",
+    "standing"
+  ],
+  "windows_by_activity": [
+    2655,
+    1190,
+    997,
+    2620,
+    2367
+  ],
+  "windows_by_fold": [
+    1636,
+    1654,
+    1724,
+    1707,
+    1492,
+    1616
+  ],
+  "primary": {
+    "invariant": {
+      "source": {
+        "mean_person_accuracy_pct": 52.228321,
+        "balanced_recall_pct": 42.276675,
+        "correct": 5138,
+        "recall_pct": [
+          84.369115,
+          7.058824,
+          20.260782,
+          99.694656,
+          0.0
+        ],
+        "hits": [
+          2240,
+          84,
+          202,
+          2612,
+          0
+        ]
+      },
+      "pool": {
+        "mean_person_accuracy_pct": 56.008,
+        "balanced_recall_pct": 52.823993,
+        "correct": 5488,
+        "recall_pct": [
+          59.13371,
+          52.689076,
+          40.722166,
+          96.450382,
+          15.12463
+        ],
+        "hits": [
+          1570,
+          627,
+          406,
+          2527,
+          358
+        ]
+      },
+      "local": {
+        "mean_person_accuracy_pct": 70.180641,
+        "balanced_recall_pct": 65.539833,
+        "correct": 6890,
+        "recall_pct": [
+          75.706215,
+          64.537815,
+          37.612839,
+          75.19084,
+          74.651458
+        ],
+        "hits": [
+          2010,
+          768,
+          375,
+          1970,
+          1767
+        ]
+      }
+    },
+    "all": {
+      "source": {
+        "mean_person_accuracy_pct": 36.875228,
+        "balanced_recall_pct": 40.186413,
+        "correct": 3628,
+        "recall_pct": [
+          0.0,
+          5.378151,
+          96.088265,
+          99.465649,
+          0.0
+        ],
+        "hits": [
+          0,
+          64,
+          958,
+          2606,
+          0
+        ]
+      },
+      "pool": {
+        "mean_person_accuracy_pct": 69.737138,
+        "balanced_recall_pct": 64.773359,
+        "correct": 6827,
+        "recall_pct": [
+          56.158192,
+          57.058824,
+          39.618857,
+          84.465649,
+          86.565272
+        ],
+        "hits": [
+          1491,
+          679,
+          395,
+          2213,
+          2049
+        ]
+      },
+      "local": {
+        "mean_person_accuracy_pct": 76.715108,
+        "balanced_recall_pct": 71.203111,
+        "correct": 7521,
+        "recall_pct": [
+          62.787194,
+          64.117647,
+          40.822467,
+          89.80916,
+          98.479087
+        ],
+        "hits": [
+          1667,
+          763,
+          407,
+          2353,
+          2331
+        ]
+      }
+    }
+  },
+  "assignment_sensitivity": {
+    "invariant": {
+      "assignments": 265,
+      "mean_person_accuracy_pct_range": {
+        "source": [
+          52.228321,
+          52.228321
+        ],
+        "pool": [
+          55.050656,
+          59.071167
+        ],
+        "local": [
+          66.319447,
+          71.506191
+        ]
+      },
+      "local_beats_pool": 265,
+      "local_beats_source": 265
+    },
+    "all": {
+      "assignments": 265,
+      "mean_person_accuracy_pct_range": {
+        "source": [
+          36.875228,
+          36.875228
+        ],
+        "pool": [
+          66.406,
+          74.717786
+        ],
+        "local": [
+          72.718623,
+          82.201735
+        ]
+      },
+      "local_beats_pool": 265,
+      "local_beats_source": 265
+    }
+  },
+  "fixed_panel": {
+    "invariant": {
+      "participants": 20,
+      "windows": 8193,
+      "calibration_windows": 1636,
+      "draws": 20000,
+      "results": {
+        "source": {
+          "mean_person_accuracy_pct": 51.801954,
+          "balanced_recall_pct": 42.326005,
+          "correct": 4247,
+          "recall_pct": [
+            81.11824,
+            6.893107,
+            23.889556,
+            99.72912,
+            0.0
+          ],
+          "hits": [
+            1770,
+            69,
+            199,
+            2209,
+            0
+          ]
+        },
+        "pool": {
+          "mean_person_accuracy_pct": 54.489763,
+          "balanced_recall_pct": 53.157965,
+          "correct": 4438,
+          "recall_pct": [
+            47.525206,
+            48.451548,
+            58.463385,
+            96.568849,
+            14.780836
+          ],
+          "hits": [
+            1037,
+            485,
+            487,
+            2139,
+            290
+          ]
+        },
+        "local": {
+          "mean_person_accuracy_pct": 66.699356,
+          "balanced_recall_pct": 63.623283,
+          "correct": 5438,
+          "recall_pct": [
+            60.128323,
+            72.827173,
+            35.894358,
+            66.952596,
+            82.313965
+          ],
+          "hits": [
+            1312,
+            729,
+            299,
+            1483,
+            1615
+          ]
+        }
+      },
+      "paired": {
+        "pool_minus_source": {
+          "delta_pp": 2.687809,
+          "ci95_pp": [
+            -0.602001,
+            5.772916
+          ]
+        },
+        "local_minus_source": {
+          "delta_pp": 14.897402,
+          "ci95_pp": [
+            8.605492,
+            21.119889
+          ]
+        },
+        "local_minus_pool": {
+          "delta_pp": 12.209592,
+          "ci95_pp": [
+            6.019575,
+            18.194036
+          ]
+        }
+      }
+    },
+    "all": {
+      "participants": 20,
+      "windows": 8193,
+      "calibration_windows": 1636,
+      "draws": 20000,
+      "results": {
+        "source": {
+          "mean_person_accuracy_pct": 37.374738,
+          "balanced_recall_pct": 40.285092,
+          "correct": 3065,
+          "recall_pct": [
+            0.0,
+            6.393606,
+            95.438175,
+            99.593679,
+            0.0
+          ],
+          "hits": [
+            0,
+            64,
+            795,
+            2206,
+            0
+          ]
+        },
+        "pool": {
+          "mean_person_accuracy_pct": 67.077819,
+          "balanced_recall_pct": 64.824543,
+          "correct": 5458,
+          "recall_pct": [
+            36.892759,
+            64.335664,
+            50.660264,
+            82.121896,
+            90.11213
+          ],
+          "hits": [
+            805,
+            644,
+            422,
+            1819,
+            1768
+          ]
+        },
+        "local": {
+          "mean_person_accuracy_pct": 73.511788,
+          "balanced_recall_pct": 68.75296,
+          "correct": 5970,
+          "recall_pct": [
+            47.571036,
+            76.023976,
+            33.013205,
+            88.532731,
+            98.623853
+          ],
+          "hits": [
+            1038,
+            761,
+            275,
+            1961,
+            1935
+          ]
+        }
+      },
+      "paired": {
+        "pool_minus_source": {
+          "delta_pp": 29.703081,
+          "ci95_pp": [
+            23.477316,
+            35.770724
+          ]
+        },
+        "local_minus_source": {
+          "delta_pp": 36.13705,
+          "ci95_pp": [
+            30.511987,
+            41.781635
+          ]
+        },
+        "local_minus_pool": {
+          "delta_pp": 6.433969,
+          "ci95_pp": [
+            0.979871,
+            13.382758
+          ]
+        }
+      }
+    }
+  },
+  "sha256": {
+    "data/features.csv.gz": "5b51117c511ace281dc17dc92b6bfb89779d930ec6a42f58f1893bf7a6a6d8c6",
+    "data/motionsense-acceleration.csv.gz": "070a80bd41a25b083db00631c31bebcc8d62e50c04c24189c6f2b2893af2e681"
+  }
+}

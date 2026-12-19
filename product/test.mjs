@@ -15,6 +15,7 @@ import {
 import data from "./public/wear-data.js";
 
 const root = new URL("../", import.meta.url);
+assert.deepEqual(readFileSync("public/training.json"), readFileSync("validation/adaptation/results.json"));
 const read = (p) => readFileSync(new URL(p, root), "utf8");
 const csv = (p) => {
   const [head, ...rows] = read(p).trim().split(/\r?\n/);

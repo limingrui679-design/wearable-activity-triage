@@ -205,6 +205,7 @@ function external(s) {
         "Does the model travel?",
         "Compare acceleration features across UCI HAR and MotionSense. The device, participants and protocol all change together. Each person contributes equally to the summary.",
       ) +
+      '<p class="adaptation-link"><a href="./training.html">Test the effect of adding four local participants</a></p>' +
       `<div class="stack"><div class="two">${compare.map(([name, t]) => `<div class="panel stack"><span class="eyebrow">${name} · ${t.people} participants</span><h2>${pct(t.axes, 2)} to ${pct(t.invariant, 2)}</h2>${bar("Majority", t.majority, 1, pct(t.majority), "#9995ae") + bar("XYZ axes", t.axes, 1, pct(t.axes)) + bar("Invariant", t.invariant, 1, pct(t.invariant), "#067465")}<small>${f(t.n)} windows · mean accuracy across people</small></div>`).join("")}</div><div class="panel stack"><div class="apart">${seg("Study", "cohort", s.cohort, ["UCI", "MotionSense"])}${sel(
         "True activity",
         "activity",

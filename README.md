@@ -35,6 +35,12 @@ On the original nine UCI test participants, average accuracy per person was 81.1
 
 [Compare both studies by person and activity](https://limingrui679-design.github.io/wearable-activity-triage/#new-evidence) · [Protocol and calculations](TRANSFER.md)
 
+### How much does a four-person calibration panel change the result?
+
+The frozen models missed every standing window. After refitting the 14-feature model on four labelled pocket-phone participants per fold, it recognised **2,331 of 2,367 standing windows** and averaged **76.72% accuracy per person**. Pooling those labels with the original training set reached 69.74%. The local model also lost 551 correct downstairs predictions relative to the frozen model. Each of the 24 people contributed one held-out result.
+
+[Compare all six models and 265 panel assignments](product/validation/adaptation/README.md) · [Download aggregate results](product/validation/adaptation/results.json) · [Check the independent fit](product/validation/adaptation/audit.py)
+
 ## Reproduce
 
 With Python 3.12, run the following from the repository root.

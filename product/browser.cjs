@@ -239,6 +239,9 @@ async function main() {
   const b = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome" });
   try {
     await Promise.all([320, 390, 768, 1024, 1440].map((w) => test(b, w)));
+    const { default: checkTraining } = await import("./validation/adaptation/browser.mjs");
+    res.training = [];
+    for (const width of [320, 390, 768, 1366]) res.training.push(await checkTraining(b, url, width));
     // A fresh context must load the right project without a previous visit.
     for (const tab of Object.keys(o.tabs)) {
       const p = await b.newPage({ viewport: { width: 414, height: 880 }, reducedMotion: "reduce" });
