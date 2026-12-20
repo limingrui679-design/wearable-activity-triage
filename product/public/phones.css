@@ -1,0 +1,158 @@
+#comparison {
+  scroll-margin: 12px;
+}
+#accuracy {
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+}
+#contrast {
+  padding-top: 16px;
+}
+.item {
+  margin-top: 12px;
+  line-height: 1.35;
+  gap: 4px 10px;
+}
+.item span {
+  flex: 1;
+}
+#rules .track {
+  height: 10px;
+  background: #edebf6;
+  border-radius: 3px;
+}
+#rules i {
+  background: #85809a;
+}
+#rules .base i {
+  background: var(--purple);
+}
+#rules .test i {
+  background: var(--teal);
+}
+#rules .test {
+  color: var(--teal);
+}
+#rules .base {
+  color: var(--purple);
+}
+#rules .base,
+#rules .test {
+  font-weight: 720;
+}
+#fixed,
+.note {
+  max-width: 90ch;
+}
+figure .note,
+.note {
+  font-size: 0.94rem;
+  margin: 18px 0 0;
+}
+#people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+#people div {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 12px 10px;
+  border-radius: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#people b {
+  font-size: 1.1rem;
+  letter-spacing: -0.035em;
+  color: var(--teal);
+}
+.dim {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+#raw-title + p,
+#swaps {
+  max-width: 84ch;
+}
+.mode {
+  display: flex;
+  align-items: center;
+  margin: 22px 0 8px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mode label {
+  padding: 0;
+  border: none;
+  display: block;
+  flex: none;
+  background: none;
+}
+select {
+  border-radius: 8px;
+  padding: 9px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid #776b99;
+  max-width: 100%;
+}
+table {
+  width: 100%;
+  max-width: 900px;
+}
+td,
+th {
+  padding: 9px 8px;
+}
+td:last-child {
+  font-weight: 700;
+  color: var(--teal);
+}
+tbody tr:nth-child(4n + 3),
+tbody tr:nth-child(4n + 4) {
+  background: #ebe8f7;
+}
+caption {
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  th,
+  td {
+    font-size: 0.84rem;
+    padding: 8px 2px;
+  }
+  th {
+    line-height: 1.25;
+  }
+  #people {
+    gap: 6px;
+  }
+  #people div {
+    padding: 8px;
+    flex-direction: column;
+    gap: 1px;
+  }
+  #people b {
+    font-size: 1rem;
+  }
+  .mode label {
+    flex: none;
+  }
+  .item {
+    font-size: 0.96rem;
+  }
+}
+thead th:nth-child(2) {
+  white-space: nowrap;
+}
+@media (max-width: 435px) {
+  tbody th span {
+    display: block;
+    color: var(--muted);
+    font-size: .79rem;
+  }
+}

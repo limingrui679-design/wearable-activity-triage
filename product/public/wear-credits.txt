@@ -61,3 +61,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Heterogeneity Activity Recognition (2015)
+H. Blunck, S. Bhattacharya, T. Prentow, M. Kjærgaard and A. Dey
+UCI Machine Learning Repository
+https://doi.org/10.24432/C5689X
+https://creativecommons.org/licenses/by/4.0/
+CC BY 4.0. Derived by aligning and resampling phone acceleration, extracting
+features and comparing availability and activity predictions across units.

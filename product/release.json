@@ -13,15 +13,20 @@
     "transfer": 0
   },
   "assets": {
-    "app.js": "e19f49cf46423db0e1eced3e9f011f28edda1b5fc092d94a65ccd7249b231e00",
+    "app.js": "23c76d49635ae168f062528ec8b1b13633a48ae84473e1ea7cda7fc9ffee4dd0",
     "comparison.js": "88a57ae1feda54a687c498456b977a8d85634a16b5ce7667b2438ce17cf53b9f",
     "config.js": "4dc20cf93db941935d6d1a87f55ab1a6ee3fe7ffbc31cb6c5553bed718aa1862",
     "core.css": "e62082a99193aca7d455d7ca390862babf07a26f52741f429ffd48a23b17b0ca",
     "evidence.json": "8fa35b51e49f89b372cb28643780c7dbb6e1eeb4c3115bf74d47befef130e161",
     "extension.js": "ae7b919c1c17a4e9b57dcd8f6aed136faf8d694e929f499f27d5e77e4a911247",
     "extension.json": "5dde22c0f709c60a72ac79dee61a2d35e2316b630ed59f9389d9776a238f1489",
-    "index.html": "7b2993d061063f12628e999968356e8e0f07000af3deaa6bcf2bf7f25b23a964",
+    "index.html": "dd362ea6fa309b0887ace88222848e0b53f61932659ae26bb72e37ac96653d3c",
     "og.png": "a732a29de4e6f2bc7a3c835ced408f47f7e3114b915db6f8277e698c648f7ea4",
+    "phone-data.js": "5f321772219a6348245cb301adbf988c23fe32b1e33493c7a46302aad7ebd5ca",
+    "phone-rules.csv": "04be38e87bc23322997aaee9b2b33440ddb24f821f3f28af8a1e916a20c275b2",
+    "phones.css": "b461bf5c749ac776f71d85c628a02fcda54083b129f0cc87960ad5c123568f43",
+    "phones.html": "8305ebf452535034cf07c8544544c08ffab0ede22a0efc0ab39ff2df407cdbd9",
+    "phones.js": "e3ddf0ae1b4e4af2c007c2af6e6f11ca54a2b1f034b6d645d649584f899bf5cd",
     "replication.js": "56df3cbc52062dbb0da8cd5effaa933da84e6e488d713d66839127f2cb7b8cec",
     "replication.json": "0399b268024edd8390715050646096cf37879b349503c66e2b1ccd9ea3a8ac98",
     "studio.js": "d6bad6f13cba6ea70a57c0740c4f0c1a70180f1d249db79c8efff2a8fca6e1fb",
@@ -32,7 +37,7 @@
     "training.html": "b2813ce946e8301e4fd8db4da0fbe1e4f4b51b3a9bb8f032481f41c996c6a77b",
     "training.js": "139690ebd9ddcb010c9cdbed56ffb256b3871d9cc72ce2b7168941826fe48b6c",
     "training.json": "4847c80be99035a58e3d75d58e0bd84e959ab2a1f4d8112943a10209ba260e35",
-    "wear-credits.txt": "7cac4ff45c7f678d9c7429bd98836fe43522ffab9745a4750da83910fad05ed3",
+    "wear-credits.txt": "ed7aecf7e54788bc730522f17473979febf7e1f63490bbb57b843ad2c384f1db",
     "wear-data.js": "8f27652e079dac6c60c0b8f705fb57ee4f54470f1d99228b691af7a9b41844fe",
     "wear.js": "a7c01dc88f2811778f4d7278d3c7837a57c60e56acb9116c5fc0104731d20577"
   }

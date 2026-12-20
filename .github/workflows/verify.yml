@@ -21,3 +21,10 @@ jobs:
       - name: Rebuild the MotionSense pocket-phone cohort
         if: github.event_name == 'workflow_dispatch'
         run: python -m activity.transfer --archive "$RUNNER_TEMP/motionsense.zip" --fetch
+      - name: Regenerate phone windows and cross-check the raw signals independently
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python -m pip install pandas==2.2.3
+          curl -fL --retry 2 -o "$RUNNER_TEMP/hhar.zip" "$(python -c 'from activity.phone_source import URL; print(URL)')"
+          python -B -m activity.phone_source "$RUNNER_TEMP/hhar.zip"
+          python -B tools/phone_raw_audit.py "$RUNNER_TEMP/hhar.zip"

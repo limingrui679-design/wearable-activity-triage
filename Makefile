@@ -15,3 +15,7 @@ verify:
 	$(PYTHON) -m activity.policy
 	$(PYTHON) -m activity.cascade
 	$(PYTHON) tools/site_data.py
+	$(PYTHON) -B -m activity.phone_pairs
+	$(PYTHON) -B -m activity.phone_screen
+	$(PYTHON) -B tools/phone_choices.py
+	$(PYTHON) -B tools/phone_view.py

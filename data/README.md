@@ -48,3 +48,11 @@ Use `--raw /path/to/uci.zip` for an existing copy of the outer archive. Add `--w
 Malekzadeh, Clegg, Cavallaro and Haddadi, *Mobile Sensor Data Anonymization*, IoTDI 2019, [DOI](https://doi.org/10.1145/3302505.3310068). The [publisher repository](https://github.com/mmalekzadeh/motion-sense/tree/261cb0d60611a049ab38127738e42cc510ed50f4) supplies the iPhone recordings. The [MIT licence](MotionSense-LICENSE.txt) accompanies the derived features. The archive SHA-256 is `bc632abddbb1e92db31daa7b740710bc8f756f90febe385e6f1dc32ff8d92285`. The feature table retains a study subject code, trial, label and window index. Jogging has no corresponding UCI class; UCI lying has no corresponding MotionSense trial.
 
 To check the published features against the raw archive, run `python -m activity.transfer --archive /tmp/motionsense-device.zip --fetch`. The standard verification command refits both UCI models and scores both panels using the archived features.
+
+## Eight phones carried together
+
+Blunck, H., Bhattacharya, S., Prentow, T., Kjærgaard, M., & Dey, A. (2015). [Heterogeneity Activity Recognition](https://doi.org/10.24432/C5689X). UCI Machine Learning Repository. The HHAR data and the derivatives in [hhar/](hhar/) are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Data catalogue](https://archive.ics.uci.edu/dataset/344/heterogeneity+activity+recognition) · [Collection protocol, section 4.1](https://pure.au.dk/ws/files/93103132/sen099_stisenAT3.pdf)
+
+This project uses only the phone accelerometer recordings. The archive contains 13,062,475 such readings from nine people and 71 observed person-unit traces. The first Galaxy S3 has no trace for participant F. Each family has two physical phones. Both remain in the evaluation even if a particular participant has no readings on one of them.
+
+The derived files replace original timestamps with participant-relative indices. We average simultaneous samples, align windows, flag mixed activities, compute per-unit coverage, interpolate and extract 14 signal features. Both grids together contain 59,130 feature vectors. The two grids overlap, so these counts cannot be interpreted as independent observations. [Manifest with archive and file digests](hhar/source.json) · [Window masks, gap rules and commands](../results/hhar/README.md)

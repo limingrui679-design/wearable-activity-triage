@@ -9,7 +9,7 @@ export default async function checkTraining(browser, url, width) {
   p.on("pageerror", err => errors.push(err.message));
   try {
     await p.goto(url, {waitUntil: "domcontentloaded"});
-    const link = p.locator(".local-bridge a");
+    const link = p.locator('.local-bridge a[href="./training.html"]');
     await link.focus();
     await p.keyboard.press("Enter");
     await p.locator("#choose").waitFor();

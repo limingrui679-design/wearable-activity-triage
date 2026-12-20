@@ -4,6 +4,8 @@
 
 Spend a limited gyroscope budget on recorded movements, then check where a second reading helps or hurts.
 
+**[Which phone would you choose?](https://wearable-triage.limingrui2.chatgpt.site/phones.html)** Nine participants carried eight phones together. On one unit, accuracy fell from 57.19% on returned windows to 1.87% when every eligible window counted. In a separate replacement test, combining historical accuracy with new arrival times raised the score from 32.78% to 39.21%. Timing alone with invariant features reached 42.05%, matching a fixed choice. [Check all six timing settings and the individual results](results/hhar/README.md).
+
 <details>
 <summary>Preview on desktop and mobile</summary>
 

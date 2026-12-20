@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Choosing a replacement phone · Wearable Triage</title>
+  <meta name="description" content="Explore how missed readings change activity recognition on eight phones carried together by nine people. Compare six timing settings and eight fixed choices.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./training.css">
+  <link rel="stylesheet" href="./phones.css">
+  <script defer src="./phone-data.js"></script>
+  <script defer src="./phones.js"></script>
+</head>
+<body>
+<a class="skip" href="#comparison">Skip to comparison</a>
+<header>
+  <a href="./index.html">Wearable Triage</a>
+  <a href="./index.html#transfer">Across studies</a>
+</header>
+<main>
+  <section class="lead" aria-labelledby="heading">
+    <div>
+      <p class="eyebrow">Device transfer &nbsp; / &nbsp; UCI HHAR</p>
+      <h1 id="heading">Which phone would you choose?</h1>
+    </div>
+    <p>Nine people each carried eight phones together. One phone gave just 158 answers in 5,038 windows under the original 100 ms rule. <strong>Count every eligible 2.56-second window</strong> and see which choices hold up on a different person and replacement phones.</p>
+  </section>
+  <noscript>Use the results CSV below, or enable JavaScript to compare rules.</noscript>
+  <form id="comparison" aria-label="Timing sensitivity">
+    <fieldset>
+      <legend>Largest allowed gap between readings</legend>
+      <label><input type="radio" name="gap" value="60">60 ms</label>
+      <label><input type="radio" name="gap" value="100" checked>100 ms</label>
+      <label><input type="radio" name="gap" value="200">200 ms</label>
+    </fieldset>
+    <fieldset>
+      <legend>Shift the window boundaries</legend>
+      <label><input type="radio" name="offset" value="0" checked>Original</label>
+      <label><input type="radio" name="offset" value="1280">+1.28 s</label>
+    </fieldset>
+  </form>
+  <div class="layout">
+    <section class="summary" aria-labelledby="change-title">
+      <h2 id="change-title">Check the new phones first</h2>
+      <div role="status" aria-atomic="true">
+        <p id="accuracy"></p><p id="overall"></p>
+        <p id="change"></p>
+      </div>
+      <p class="rule" id="contrast"></p>
+    </section>
+    <figure>
+      <figcaption>Correct across all eligible windows</figcaption>
+      <p>Four people inform the old scores. Four others supply arrival times on replacement phones. The ninth person tests the choice.</p>
+      <div id="rules"></div>
+      <p class="note">Each bar runs from 0 to 100%. A missed window earns zero. Scores give the nine people equal weight and balance all five activities within each person.</p>
+    </figure>
+  </div>
+  <p id="fixed"></p>
+  <section id="robustness" aria-labelledby="people-title">
+    <p class="eyebrow">01 &nbsp; / &nbsp; Variation</p>
+    <h2 id="people-title">Does the gain reach everyone?</h2>
+    <div class="checks">
+      <div>
+        <p id="reach"></p>
+        <p id="wins"></p>
+        <p>Each letter represents one participant. We rotate the same nine people through 10,080 assignments per setting. The two window grids overlap. The study still has nine people.</p>
+      </div>
+      <div>
+        <p class="dim">Change by held-out person · percentage points</p>
+        <div id="people"></div>
+      </div>
+    </div>
+  </section>
+  <section class="method" aria-labelledby="raw-title">
+    <p class="eyebrow">02 &nbsp; / &nbsp; All eight phones</p>
+    <h2 id="raw-title">What disappears when we skip gaps?</h2>
+    <p id="missing"></p>
+    <div class="mode">
+      <label for="features">Classifier</label>
+      <select id="features">
+        <option value="invariant">Orientation-invariant</option>
+        <option value="axes">All features</option>
+        <option value="majority">Training majority</option>
+      </select>
+    </div>
+    <table>
+      <caption id="pair-title"></caption>
+      <thead><tr><th scope="col">Phone</th><th scope="col">Outputs</th><th scope="col">Correct if output</th><th scope="col">Correct overall</th></tr></thead>
+      <tbody id="devices"></tbody>
+    </table>
+    <p class="note">Output counts are raw. Rates give equal weight to each person and activity. The all-phone comparison uses a common reference grid. Four-phone selection above builds its own grid for each set of units.</p>
+    <p id="swaps"></p>
+  </section>
+  <section class="method" aria-labelledby="rules-title">
+    <h2 id="rules-title">How the choice works</h2>
+    <div class="checks">
+      <div><h3>Four families, two units each</h3>
+        <p>Choose one unit per family. Replace all four with their partners before testing. There are 16 such starting sets. On each set we select among four families and two classifiers trained only on UCI HAR.</p>
+        <p>The old score counts correct predictions across all eligible windows. The combined rule multiplies accuracy on returned windows by the fraction of windows with usable timing on the replacement unit. The timing-only rule picks the most available family and always uses orientation-invariant features.</p>
+      </div>
+      <div><h3>What the clocks tell us</h3>
+        <p>For the timing check, two or more phones must record arrivals in a window. Only the gaps between readings enter this check. To score predictions we also require consistent activity labels across the reporting families. A usable signal must span the sample grid without an activity transition or a gap above the limit.</p>
+        <p>Arrival times reflect collection and buffering as well as hardware. These measurements describe the particular units in this recording. Changing the tolerance tests how much the conclusion depends on interpolation.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="./phone-rules.csv" download>Download all six settings (CSV)</a>
+  <a href="https://github.com/limingrui679-design/wearable-activity-triage/tree/main/results/hhar">Methods and results</a>
+  <a href="https://doi.org/10.24432/C5689X">UCI HHAR</a>
+  <a href="./wear-credits.txt">Data credits</a>
+</footer>
+</body>
+</html>

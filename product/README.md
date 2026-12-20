@@ -1,5 +1,9 @@
 # Wearable Activity Triage · Interactive edition
 
+[Compare eight phones](https://wearable-triage.limingrui2.chatgpt.site/phones.html) · [Study and raw checks](../results/hhar/README.md)
+
+The handset comparison runs from local files. Open `public/phones.html` to change the gap limit and window alignment, inspect the held-out participants and download the six-setting CSV. Run `python tools/phone_view.py` at the repository root to reconcile both browser exports with the two studies. The original sensor trial retains its own pinned source revisions.
+
 [Sensor trial](https://wearable-triage.limingrui2.chatgpt.site/#triage)  ·  [Test panel](https://wearable-triage.limingrui2.chatgpt.site/#study)  ·  [Across studies](https://wearable-triage.limingrui2.chatgpt.site/#transfer)
 
 Spend a limited gyroscope budget on recorded movements, then check where a second reading helps or hurts.

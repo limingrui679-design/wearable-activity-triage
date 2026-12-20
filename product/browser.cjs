@@ -242,6 +242,9 @@ async function main() {
     const { default: checkTraining } = await import("./validation/adaptation/browser.mjs");
     res.training = [];
     for (const width of [320, 390, 768, 1366]) res.training.push(await checkTraining(b, url, width));
+    const { default: checkPhones } = await import("./validation/phones.mjs");
+    res.phones = [];
+    for (const width of [320, 390, 768, 1366]) res.phones.push(await checkPhones(b, url, width));
     // A fresh context must load the right project without a previous visit.
     for (const tab of Object.keys(o.tabs)) {
       const p = await b.newPage({ viewport: { width: 414, height: 880 }, reducedMotion: "reduce" });
